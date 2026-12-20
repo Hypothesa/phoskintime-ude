@@ -14,7 +14,6 @@ import types
 import numpy as np
 import pytest
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
@@ -62,7 +61,7 @@ def small_dims():
 
 def test_neural_ode_config_defaults_when_absent():
     """Config falls back to disabled neural_ode defaults when section missing."""
-    from phoscrosstalk.config import load_config
+    from phoscrosstalk_hybrid.core.config import load_config
 
     cfg = load_config(None)  # No file → all defaults
     assert hasattr(cfg, "neural_ode"), "cfg.neural_ode must exist even without [neural_ode] section"
@@ -77,7 +76,7 @@ def test_neural_ode_config_defaults_when_absent():
 
 def test_neural_ode_config_from_toml(tmp_path):
     """Custom [neural_ode] values are loaded from TOML."""
-    from phoscrosstalk.config import load_config
+    from phoscrosstalk_hybrid.core.config import load_config
 
     toml = tmp_path / "cfg.toml"
     toml.write_text(
@@ -107,12 +106,12 @@ def test_enabled_false_does_not_call_neural_refinement(tmp_path, monkeypatch):
         _mock_run,
     )
 
-    from phoscrosstalk.config import load_config
+    from phoscrosstalk_hybrid.core.config import load_config
 
     cfg = load_config(None)
     assert cfg.neural_ode.enabled is False
 
-    # Simulate what main.py does: only call if enabled
+    # A caller only runs the stage if it is enabled
     _neural_cfg = cfg.neural_ode
     if _neural_cfg is not None and getattr(_neural_cfg, "enabled", False):
         _mock_run(problem=None, theta_best=None, k_act_fn=None, s_prod_fn=None)
@@ -196,7 +195,7 @@ def test_prior_loss_near_zero_when_rates_match(small_dims):
     import jax
     import jax.numpy as jnp
 
-    from phoscrosstalk.neuralODE import NeuralRateGenerator, _EPS
+    from phoscrosstalk.neuralODE import _EPS, NeuralRateGenerator
 
     K, M, N = small_dims
     key = jax.random.PRNGKey(0)
@@ -255,8 +254,8 @@ def test_neural_refinement_writes_outputs_and_preserves_mechanistic(tmp_path):
     """
     import jax
     import jax.numpy as jnp
+    from phoscrosstalk_hybrid.core.config import ModelDims
 
-    from phoscrosstalk.config import ModelDims
     from phoscrosstalk.neuralODE import run_neural_latent_rate_refinement
 
     K, M, N = 2, 2, 3
@@ -360,8 +359,8 @@ def test_theta_best_unchanged_after_neural_refinement(tmp_path):
     theta_best must not be modified by run_neural_latent_rate_refinement.
     """
     import jax.numpy as jnp
+    from phoscrosstalk_hybrid.core.config import ModelDims
 
-    from phoscrosstalk.config import ModelDims
     from phoscrosstalk.neuralODE import run_neural_latent_rate_refinement
 
     K, M, N = 2, 2, 3
@@ -440,10 +439,10 @@ def test_theta_best_unchanged_after_neural_refinement(tmp_path):
 def test_training_losses_tsv_columns(tmp_path):
     """The neural_training_losses.tsv contains all required loss column names."""
     import jax.numpy as jnp
-
-    from phoscrosstalk.config import ModelDims
-    from phoscrosstalk.neuralODE import run_neural_latent_rate_refinement
     import pandas as pd
+    from phoscrosstalk_hybrid.core.config import ModelDims
+
+    from phoscrosstalk.neuralODE import run_neural_latent_rate_refinement
 
     K, M, N = 2, 2, 3
     ModelDims.set_dims(K, M, N)
@@ -530,6 +529,7 @@ class TestNeuralODEModelBundle:
 
     def _make_tiny_model(self, K=3):
         import jax
+
         from phoscrosstalk.neuralODE import NeuralRateGenerator
         return NeuralRateGenerator(K=K, width=4, depth=1, key=jax.random.PRNGKey(0))
 
@@ -586,10 +586,11 @@ class TestNeuralODEModelBundle:
         """load_neural_ode_bundle returns a working NeuralRateGenerator with same outputs."""
         import jax
         import jax.numpy as jnp
+
         from phoscrosstalk.neuralODE import (
             NeuralRateGenerator,
-            save_neural_ode_bundle,
             load_neural_ode_bundle,
+            save_neural_ode_bundle,
         )
 
         K = 3

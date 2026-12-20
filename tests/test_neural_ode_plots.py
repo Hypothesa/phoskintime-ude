@@ -4,9 +4,11 @@ test_neural_ode_plots.py
 Tests for save_neural_ode_plots() in neuralODE.py (covers lines 1210-1302).
 """
 import matplotlib
+
 matplotlib.use("Agg")
 
 import os
+
 import numpy as np
 import pytest
 

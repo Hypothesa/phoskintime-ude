@@ -21,8 +21,9 @@ from __future__ import annotations
 import argparse
 import pathlib
 
-from phoscrosstalk.bundle_analysis import plot_model_comparison
-from phoscrosstalk.logger import configure_logger
+from phoscrosstalk_hybrid.core.logger import configure_logger
+
+from phoscrosstalk.compare_bundles import plot_model_comparison
 
 
 def compare_pinn_neuralode_bundles(

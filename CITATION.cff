@@ -3,9 +3,8 @@ message: "If you use this software in your research, please cite it using the me
 
 title: "PhosCrosstalk"
 abstract: >
-  PhosCrosstalk is a Python package for optimization-driven modeling of
-  phosphorylation crosstalk networks using transcriptomics, proteomics,
-  phosphoproteomics, kinase-site priors, and mechanistic ODE-based simulations.
+  Two hybrid mechanistic-neural ODE models (a neural latent-rate ODE and a universal differential equation) for
+  phosphorylation time series.
 
 type: software
 
@@ -28,7 +27,8 @@ keywords:
   - phosphorylation
   - systems biology
   - ordinary differential equations
-  - optimization
+  - universal differential equations
+  - neural ordinary differential equations
   - JAX
   - Diffrax
   - kinase signaling
@@ -37,7 +37,7 @@ version: "0.1.0"
 
 preferred-citation:
   type: software
-  title: "PhosCrosstalk: optimization-driven ODE modeling of phosphorylation crosstalk networks"
+  title: "PhosCrosstalk: hybrid ODE models of phosphorylation crosstalk networks"
   authors:
     - family-names: Mishra
       given-names: Abhinav
