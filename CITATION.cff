@@ -19,19 +19,18 @@ url: "https://github.com/bibymaths/phoscrosstalk"
 license: BSD-3-Clause
 
 keywords:
-  - bioinformatics
-  - computational biology
-  - phosphoproteomics
-  - transcriptomics
-  - proteomics
-  - phosphorylation
   - systems biology
+  - phosphoproteomics
+  - phosphorylation
+  - kinase signaling
   - ordinary differential equations
-  - universal differential equations
   - neural ordinary differential equations
+  - universal differential equations
+  - scientific machine learning
+  - hybrid modeling
   - JAX
   - Diffrax
-  - kinase signaling
+  - PhosKinTime
 
 version: "0.1.0"
 

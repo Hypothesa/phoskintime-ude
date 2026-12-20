@@ -8,6 +8,11 @@ authors = [
 license = { file = "LICENSE" }
 readme = "README.md"
 requires-python = ">=3.11"
+keywords = [
+  "neural-ode", "universal-differential-equations", "scientific-machine-learning",
+  "hybrid-modeling", "phosphoproteomics", "kinase-signaling", "systems-biology",
+  "jax", "diffrax",
+]
 
 dependencies = [
   "numpy==2.2.2",
@@ -30,6 +35,10 @@ dev = [
   "pytest-cov",
   "ruff",
   "ipykernel>=7.2.0",
+]
+docs = [
+  "zensical>=0.1.7",
+  "mkdocstrings-python>=2.0.11",
 ]
 jaxpr = [
   "weasyprint>=68.1",

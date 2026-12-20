@@ -1,5 +1,5 @@
 """
-Regression tests for the curated-data readers (core/data_io.py)
+Tests for the input readers (core/data_io.py)
 
 Covers:
 - FileNotFoundError raised when input files are missing

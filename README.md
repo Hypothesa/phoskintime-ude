@@ -1,23 +1,23 @@
 # PhosCrosstalk
 
-Two hybrid mechanistic-neural ODE models for phosphorylation time series. The models are prepared for hand-over to
-[phoskintime](handover/README.md).
+Hybrid mechanistic–neural ODE models of phosphorylation dynamics, handed over to
+PhosKinTime:
 
-This repository was reduced to these parts. The earlier pipeline, app, optimisers
-and analyses are in the git history up to commit `5baae9b`.
+- a **neural latent-rate ODE** (`node`), and
+- a **universal differential equation** (`ude`; called "PINN" in earlier versions,
+  although every training loss integrates the ODE).
 
-## What is here
+Documentation: `docs/`, built with Zensical. Hand-over package: [handover/](handover/README.md).
+
+## Layout
 
 | Path | Content |
 |---|---|
-| `handover/` | Specification, integration notes and reference implementation (`src/phoscrosstalk_hybrid`) |
-| `phoscrosstalk/neuralODE.py`, `phoscrosstalk/pinn/` | Old import paths, re-exporting the reference implementation |
+| `handover/` | Specification, integration notes, reference implementation and golden tests |
+| `docs/`, `zensical.toml` | Documentation with the mathematics and the API reference |
+| `phoscrosstalk/` | Old import paths, re-exporting the reference implementation |
 | `notebooks/` | Two demonstration notebooks and synthetic `sample_data/` |
-| `tests/`, `handover/tests/` | Unit tests and golden tests |
-
-The model called "PINN" in earlier versions is a universal differential equation:
-every training loss integrates the ODE. It is named `ude` in the reference
-implementation.
+| `tests/` | Unit tests |
 
 ## Install and test
 
@@ -28,16 +28,17 @@ uv sync --locked --extra dev --python 3.11
 uv run pytest
 ```
 
-## Data
+Documentation:
 
-No PTM network data or data curation code is kept here; ptmweave handles that.
-The readers in `core/data_io.py` accept the network files the models take as
-input. Data derived from PhosphoSitePlus, KEA or PTMcode2 must not be committed.
+```bash
+uv sync --locked --extra docs --python 3.11
+uv run zensical serve
+```
 
 ## Status
 
-Not validated. The tests check behaviour on small synthetic inputs; no full
-training on real data was run for this version.
+Not validated. The tests check behaviour on small synthetic inputs; no training on
+experimental measurements was run for this version.
 
 ## License
 

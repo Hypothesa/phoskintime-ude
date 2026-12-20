@@ -158,7 +158,7 @@ logs*/
 /phoscrosstalk_*.*
 
 # -----------------------------------------------------------------------------
-# Data inputs, curated databases, intermediate datasets
+# Local data files
 # -----------------------------------------------------------------------------
 data/
 data_*/
@@ -235,14 +235,12 @@ __marimo__/Write results folder path here.
 *.dispatch
 
 
-# -----------------------------------------------------------------------------
-# PTM network data derived from PhosphoSitePlus, KEA or PTMcode2 must not be
-# committed (their terms do not allow redistribution).
-# -----------------------------------------------------------------------------
-data_curated/
-
 # Local run configuration (read by a local pre-commit hook)
 /config.toml
+
+# Built documentation and Zensical cache
+site/
+.cache/
 
 # Golden arrays from synthetic inputs
 !handover/tests/goldens/*.npz
@@ -250,13 +248,6 @@ data_curated/
 
 
 
+
 # >>> auto-generated from config.toml [paths] >>>
-data_timeseries/input1.csv
-data_curated/processed/ptm_intra.db
-data_curated/processed/ptm_inter.db
-results_rand_EGFR_MET_ERBB2
-data_timeseries/input3.csv
-data_subset/subnetwork_EGFR_MET_ERBB2/tf_mrna_subset.csv
-data_subset/subnetwork_EGFR_MET_ERBB2/kinase_sites_subset.tsv
-data_curated/processed/unified_kinase_graph.gpickle
 # <<< end auto-generated <<<

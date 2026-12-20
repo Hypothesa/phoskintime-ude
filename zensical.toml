@@ -1,0 +1,104 @@
+[project]
+site_name = "PhosCrosstalk"
+site_description = "Hybrid mechanistic-neural ODE models of phosphorylation dynamics, handed over to PhosKinTime."
+site_url = "https://bibymaths.github.io/phoscrosstalk/"
+repo_url = "https://github.com/bibymaths/phoscrosstalk"
+repo_name = "bibymaths/phoscrosstalk"
+edit_uri = "edit/main/docs/"
+copyright = "Copyright &copy; Abhinav Mishra. BSD 3-Clause."
+extra_javascript = [
+  "javascripts/mathjax.js",
+  "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+]
+nav = [
+  { "Home" = "index.md" },
+  { "Get started" = [
+    "get-started/installation.md",
+    "get-started/quickstart.md",
+  ] },
+  { "Theory" = [
+    "theory/index.md",
+    "theory/mechanistic.md",
+    "theory/neural-ode.md",
+    "theory/ude.md",
+    "theory/numerics.md",
+  ] },
+  { "Guide" = [
+    "guide/inputs.md",
+    "guide/configuration.md",
+    "guide/outputs.md",
+    "guide/limitations.md",
+    "guide/verification.md",
+  ] },
+  { "PhosKinTime" = "integration.md" },
+  { "API reference" = [
+    "api/index.md",
+    "api/node.md",
+    "api/ude.md",
+    "api/core.md",
+  ] },
+  { "References" = "references.md" },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["handover/src"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "auto"
+show_source = true
+show_root_heading = true
+show_root_full_path = false
+heading_level = 2
+members_order = "source"
+separate_signature = true
+show_signature_annotations = true
+merge_init_into_class = true
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
