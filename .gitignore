@@ -236,18 +236,17 @@ __marimo__/Write results folder path here.
 
 
 # -----------------------------------------------------------------------------
-# Curated data: derived from PhosphoSitePlus, KEA and PTMcode2, whose terms do not
-# allow redistribution.  Only the manifest schema is tracked.
+# PTM network data derived from PhosphoSitePlus, KEA or PTMcode2 must not be
+# committed (their terms do not allow redistribution).
 # -----------------------------------------------------------------------------
-!data_curated/
-data_curated/*
-!data_curated/MANIFEST.schema.json
+data_curated/
 
 # Local run configuration (read by a local pre-commit hook)
 /config.toml
 
 # Golden arrays from synthetic inputs
 !handover/tests/goldens/*.npz
+
 
 
 

@@ -3,8 +3,7 @@ message: "If you use this software in your research, please cite it using the me
 
 title: "PhosCrosstalk"
 abstract: >
-  Curated PTM network data tooling and two hybrid mechanistic-neural ODE models
-  (a neural latent-rate ODE and a universal differential equation) for
+  Two hybrid mechanistic-neural ODE models (a neural latent-rate ODE and a universal differential equation) for
   phosphorylation time series.
 
 type: software

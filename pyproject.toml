@@ -1,7 +1,7 @@
 [project]
 name = "phoscrosstalk"
 version = "0.1.0"
-description = "Curated PTM network data and two hybrid mechanistic-neural ODE models for phosphorylation time series."
+description = "Two hybrid mechanistic-neural ODE models for phosphorylation time series."
 authors = [
   { name = "Abhinav Mishra", email = "mishraabhinav36@gmail.com" }
 ]
@@ -20,8 +20,7 @@ dependencies = [
   "optimistix>=0.0.8",
   "matplotlib>=3.8",
   "seaborn>=0.13.2",
-  "networkx>=3.4.2",
-  "requests",
+  "networkx>=3.4.2",  # unpickles the kinase graph read by core/data_io
   "rich>=14.3.2",
 ]
 

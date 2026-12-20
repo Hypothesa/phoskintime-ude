@@ -1,7 +1,6 @@
 # PhosCrosstalk
 
-Curated PTM network data and two hybrid mechanistic-neural ODE models for
-phosphorylation time series. The models are prepared for hand-over to
+Two hybrid mechanistic-neural ODE models for phosphorylation time series. The models are prepared for hand-over to
 [phoskintime](handover/README.md).
 
 This repository was reduced to these parts. The earlier pipeline, app, optimisers
@@ -12,8 +11,6 @@ and analyses are in the git history up to commit `5baae9b`.
 | Path | Content |
 |---|---|
 | `handover/` | Specification, integration notes and reference implementation (`src/phoscrosstalk_hybrid`) |
-| `phoscrosstalk/data_curator.py` | Builds `data_curated/` ([docs](docs/curated_data.md)) |
-| `phoscrosstalk/data_manifest.py` | Writes and checks the provenance manifest |
 | `phoscrosstalk/neuralODE.py`, `phoscrosstalk/pinn/` | Old import paths, re-exporting the reference implementation |
 | `notebooks/` | Two demonstration notebooks and synthetic `sample_data/` |
 | `tests/`, `handover/tests/` | Unit tests and golden tests |
@@ -31,15 +28,11 @@ uv sync --locked --extra dev --python 3.11
 uv run pytest
 ```
 
-## Curated data
+## Data
 
-`data_curated/` is not in git and must stay out: it derives from PhosphoSitePlus,
-KEA and PTMcode2, whose terms do not allow redistribution.
-
-```bash
-python -m phoscrosstalk.data_curator --help
-python -m phoscrosstalk.data_manifest --check
-```
+No PTM network data or data curation code is kept here; ptmweave handles that.
+The readers in `core/data_io.py` accept the network files the models take as
+input. Data derived from PhosphoSitePlus, KEA or PTMcode2 must not be committed.
 
 ## Status
 

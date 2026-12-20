@@ -7,7 +7,6 @@ specification and a reference implementation.
 |---|---|
 | [SPEC.md](SPEC.md) | Mathematics, state layout, loss, training, outputs, assumptions, failure modes, references |
 | [INTEGRATION.md](INTEGRATION.md) | Three integration options and what each needs and breaks |
-| [PTMWEAVE_NOTES.md](PTMWEAVE_NOTES.md) | Data sources, formats, licences, for ptmweave |
 | `src/phoscrosstalk_hybrid/` | `node` (neural ODE), `ude` (universal differential equation), `core` (mechanistic model, inputs) |
 | `tests/` | Golden tests and their generator |
 | `example.py` | Both models on the synthetic sample data |
