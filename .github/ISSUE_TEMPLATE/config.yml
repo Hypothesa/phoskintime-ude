@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/bibymaths/phoskintime-ude/discussions
+    about: Ask in Discussions rather than opening an issue
+  - name: Mechanistic model, fitting or PEtab export
+    url: https://github.com/bibymaths/phoskintime/issues
+    about: Those belong to PhosKinTime
+  - name: Security vulnerability
+    url: https://github.com/bibymaths/phoskintime-ude/security/advisories/new
+    about: Report privately; do not open a public issue

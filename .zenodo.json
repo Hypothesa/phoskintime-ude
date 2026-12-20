@@ -1,0 +1,47 @@
+{
+  "title": "phoskintime-ude: neural corrections to the reaction rates of a fitted PhosKinTime model",
+  "description": "phoskintime-ude is research software that trains a neural correction on the reaction rates of a model already fitted by PhosKinTime, with all fitted parameters frozen (a universal differential equation), from the PEtab problem written by `phoskintime export petab`, and reports which reactions the mechanism gets wrong. It has not been validated on real data.",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "access_right": "open",
+  "license": "BSD-3-Clause",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Mishra, Abhinav",
+      "orcid": "0009-0005-3179-7408"
+    }
+  ],
+  "keywords": [
+    "universal differential equation",
+    "scientific machine learning",
+    "neural ODE",
+    "phosphorylation",
+    "kinase signalling",
+    "SBML",
+    "PEtab",
+    "systems biology",
+    "JAX",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/bibymaths/phoskintime-ude",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "relation": "isDocumentedBy",
+      "identifier": "https://bibymaths.github.io/phoskintime-ude/",
+      "resource_type": "publication-softwaredocumentation",
+      "scheme": "url"
+    },
+    {
+      "relation": "references",
+      "identifier": "https://github.com/bibymaths/phoskintime",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

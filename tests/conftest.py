@@ -1,59 +1,24 @@
-import json
-from types import SimpleNamespace
+import shutil
+from pathlib import Path
 
-import numpy as np
 import pytest
-from phoscrosstalk_hybrid.core.config import ModelDims
+
+DATA = Path(__file__).parent / "data" / "synthetic"
+
+
+@pytest.fixture(scope="session")
+def petab_dir() -> Path:
+    return DATA
 
 
 @pytest.fixture
-def tiny_time():
-    return np.array([0.0, 1.0, 2.0], dtype=np.float64)
+def petab_copy(tmp_path) -> Path:
+    """A writable copy of the synthetic problem."""
+    return Path(shutil.copytree(DATA, tmp_path / "petab"))
 
 
-@pytest.fixture
-def tiny_phospho():
-    return np.array([[1.0, 1.1, 1.2], [0.9, 1.0, 1.1]], dtype=np.float64)
+@pytest.fixture(scope="session")
+def ude():
+    from phoskintime_ude import UDE
 
-
-@pytest.fixture
-def tiny_protein():
-    return np.array([[1.0, 1.0, 1.0], [1.2, 1.1, 1.0]], dtype=np.float64)
-
-
-@pytest.fixture
-def tiny_rna():
-    return np.array([[1.0, 1.1, 1.2], [0.8, 0.9, 1.0]], dtype=np.float64)
-
-
-@pytest.fixture
-def tiny_dims():
-    return ModelDims(K=2, M=1, N=2)
-
-
-@pytest.fixture
-def tiny_bounds():
-    xl = np.array([-2.0, -2.0, -2.0], dtype=np.float64)
-    xu = np.array([2.0, 2.0, 2.0], dtype=np.float64)
-    return xl, xu
-
-
-@pytest.fixture
-def time_axes_file(tmp_path):
-    path = tmp_path / "time_axes.json"
-    path.write_text(
-        json.dumps({"phosphosite_time_points": [0.0, 1.0, 2.0]}),
-        encoding="utf-8",
-    )
-    return path
-
-
-@pytest.fixture
-def minimal_runtime_cfg():
-    return SimpleNamespace(
-        cpu_threads="auto",
-        parallel_starts="auto",
-        threads_per_start="auto",
-        reserve_cores=0,
-        use_physical_cores=True,
-    )
+    return UDE.from_petab(DATA)

@@ -1,91 +1,71 @@
-[project]
-name = "phoscrosstalk"
-version = "0.1.0"
-description = "Two hybrid mechanistic-neural ODE models for phosphorylation time series."
-authors = [
-  { name = "Abhinav Mishra", email = "mishraabhinav36@gmail.com" }
-]
-license = { file = "LICENSE" }
-readme = "README.md"
-requires-python = ">=3.11"
-keywords = [
-  "neural-ode", "universal-differential-equations", "scientific-machine-learning",
-  "hybrid-modeling", "phosphoproteomics", "kinase-signaling", "systems-biology",
-  "jax", "diffrax",
-]
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
 
+[project]
+name = "phoskintime-ude"
+version = "0.1.0"
+description = "Find what a fitted PhosKinTime model misses: a neural correction on its reaction rates, with every fitted parameter frozen."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Abhinav Mishra", email = "mishraabhinav36@gmail.com" }]
+requires-python = ">=3.12"
+keywords = [
+  "phoskintime", "universal-differential-equations", "scientific-machine-learning",
+  "systems-biology", "phosphoproteomics", "sbml", "petab", "jax", "diffrax",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
 dependencies = [
-  "numpy==2.2.2",
-  "pandas>=2.2,<2.3",
-  "jax>=0.8.3",
-  "jaxlib>=0.4.30",
-  "diffrax==0.7.2",
-  "equinox>=0.11.0",
-  "optax>=0.2.8",
-  "optimistix>=0.0.8",
-  "matplotlib>=3.8",
-  "seaborn>=0.13.2",
-  "networkx>=3.4.2",  # unpickles the kinase graph read by core/data_io
-  "rich>=14.3.2",
+  "jax>=0.8",
+  "diffrax>=0.7",
+  "equinox>=0.13",
+  "optax>=0.2.5",
+  "optimistix>=0.0.10",
+  "sbmlode==0.3.4",
+  "python-libsbml>=5.22",
+  "numpy>=2",
+  "pandas>=2.2",
+  "pyyaml>=6",
 ]
 
 [project.optional-dependencies]
-dev = [
-  "pytest",
-  "pytest-cov",
-  "ruff",
-  "ipykernel>=7.2.0",
-]
-docs = [
-  "zensical>=0.1.7",
-  "mkdocstrings-python>=2.0.11",
-]
-jaxpr = [
-  "weasyprint>=68.1",
-]
+plot = ["matplotlib>=3.9"]
+phoskintime = ["phoskintime>=0.7.1; python_version >= '3.14'"]
+dev = ["pytest>=8", "ruff>=0.8", "build", "twine", "matplotlib>=3.9"]
+docs = ["zensical==0.1.7", "mkdocstrings-python>=2.0.11"]
+
+[project.scripts]
+phoskintime-ude = "phoskintime_ude.cli:main"
 
 [project.urls]
-homepage = "https://github.com/bibymaths/phoscrosstalk"
-repository = "https://github.com/bibymaths/phoscrosstalk"
-issues = "https://github.com/bibymaths/phoscrosstalk/issues"
-
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+Homepage = "https://bibymaths.github.io/phoskintime-ude/"
+Repository = "https://github.com/bibymaths/phoskintime-ude"
+Issues = "https://github.com/bibymaths/phoskintime-ude/issues"
+Changelog = "https://github.com/bibymaths/phoskintime-ude/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
-packages = ["phoscrosstalk", "handover/src/phoscrosstalk_hybrid"]
+packages = ["src/phoskintime_ude"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md", "CITATION.cff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff]
-line-length = 88
-target-version = "py311"
+line-length = 100
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
-ignore = ["E501"]
 
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
-
-[tool.pytest.ini_options]
-pythonpath = [".", "handover/src"]
-addopts = "-ra --strict-markers --strict-config --cov=phoscrosstalk --cov=phoscrosstalk_hybrid --cov-report=term-missing --cov-report=xml"
-testpaths = ["tests", "handover/tests"]
-
-[tool.coverage.run]
-branch = true
-source = ["phoscrosstalk", "phoscrosstalk_hybrid"]
-omit = [
-    "*/__pycache__/*",
-]
-
-[tool.coverage.report]
-show_missing = true
-skip_covered = false
-exclude_lines = [
-    "pragma: no cover",
-    "if __name__ == .__main__.:",
-    "raise NotImplementedError",
-    "if TYPE_CHECKING:",
-]
+[tool.ruff.lint.per-file-ignores]
+"tools/*" = ["E501"]
