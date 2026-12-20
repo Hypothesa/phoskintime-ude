@@ -12,6 +12,11 @@ url: "https://bibymaths.github.io/phoskintime-ude/"
 license: BSD-3-Clause
 version: 0.1.0
 date-released: '2026-12-20'
+doi: 10.5281/zenodo.25448816
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25448817
+    description: Version 0.1.0
 keywords:
   - "universal differential equation"
   - "scientific machine learning"

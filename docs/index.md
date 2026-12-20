@@ -1,5 +1,8 @@
 # phoskintime-ude
 
+[![PyPI](https://img.shields.io/pypi/v/phoskintime-ude.svg)](https://pypi.org/project/phoskintime-ude/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25448816.svg)](https://doi.org/10.5281/zenodo.25448816)
+
 **Find what a fitted [PhosKinTime](https://github.com/bibymaths/phoskintime) model misses.**
 
 You have a model that PhosKinTime has fitted. Where does it still disagree with the
@@ -32,3 +35,8 @@ flowchart LR
 !!! warning "Not validated on real data"
     Tests use a small synthetic model. A planted error is recovered there; nothing is
     known yet about performance on real data or large models.
+
+## Cite
+
+Mishra, A. *phoskintime-ude*. Zenodo.
+[doi:10.5281/zenodo.25448816](https://doi.org/10.5281/zenodo.25448816) (all versions).

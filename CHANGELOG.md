@@ -3,6 +3,7 @@ All notable changes are listed here, newest first.
 
 ## [0.1.0] - 2026-12-20
 The first release. Not validated on real data.
+[doi:10.5281/zenodo.25448817](https://doi.org/10.5281/zenodo.25448817)
 
 ### Added
 - The package `phoskintime-ude` (import name `phoskintime_ude`, command `phoskintime-ude`).

@@ -6,7 +6,7 @@
 | [ptmweave](https://github.com/bibymaths/ptmweave) | builds the network |
 | [KinOpt](https://github.com/bibymaths/KinOpt) / [TFOpt](https://github.com/bibymaths/TFOpt) | weight it |
 | [phoskintime](https://github.com/bibymaths/phoskintime) | models and fits it |
-| **phoskintime-ude** | finds what the fitted model misses |
+| **phoskintime-ude** ([doi:10.5281/zenodo.25448816](https://doi.org/10.5281/zenodo.25448816)) | finds what the fitted model misses |
 | [phoskintime-vis](https://github.com/BioVisForge/phoskintime-vis) | shows it |
 | [phoskintime-models](https://github.com/bibymaths/phoskintime-models) | keeps fitted results |
 

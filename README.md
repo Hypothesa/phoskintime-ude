@@ -6,6 +6,9 @@
 
 <p align="center"><b>Find what a fitted PhosKinTime model misses, with every fitted parameter frozen.</b></p>
 
+[![PyPI](https://img.shields.io/pypi/v/phoskintime-ude.svg)](https://pypi.org/project/phoskintime-ude/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25448816.svg)](https://doi.org/10.5281/zenodo.25448816)
+
 [Documentation](https://bibymaths.github.io/phoskintime-ude/) ·
 [Quick start](https://bibymaths.github.io/phoskintime-ude/quickstart/) ·
 [Changelog](CHANGELOG.md)
@@ -65,4 +68,5 @@ Earlier hybrid models that lived in this repository are kept under the git tag
 
 ## Citation and licence
 
-See [CITATION.cff](CITATION.cff). BSD 3-Clause, [LICENSE](LICENSE).
+Mishra, A. *phoskintime-ude*. Zenodo. [doi:10.5281/zenodo.25448816](https://doi.org/10.5281/zenodo.25448816) (all versions; 0.1.0 is
+[doi:10.5281/zenodo.25448817](https://doi.org/10.5281/zenodo.25448817)). See [CITATION.cff](CITATION.cff). BSD 3-Clause, [LICENSE](LICENSE).
