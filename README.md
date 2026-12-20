@@ -36,7 +36,7 @@ print(result.reactions.head())
 
 ## Status
 
-Version 0.1.0, not yet released, **not validated on real data**. Tested on a small
+Version 0.1.0, **not validated on real data**. Tested on a small
 synthetic model. Read [Limitations](docs/limitations.md) and
 [Interpreting results](docs/interpreting.md) before relying on a ranking.
 
