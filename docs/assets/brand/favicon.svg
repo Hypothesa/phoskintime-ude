@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="phoskintime-ude">
+  <rect width="128" height="128" rx="28" fill="#1f2a44"/>
+  <path d="M30 34 14 64l16 30M98 34l16 30-16 30" fill="none" stroke="#c4692f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 84C50 84 50 46 64 46s14 26 30 26" fill="none" stroke="#2ec4b6" stroke-width="7" stroke-linecap="round"/>
+  <path d="M34 84C50 84 50 34 64 34s14 14 30 12" fill="none" stroke="#ffbf69" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 13"/>
+  <circle cx="94" cy="46" r="7" fill="#e71d36"/>
+</svg>

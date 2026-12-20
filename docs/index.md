@@ -1,37 +1,34 @@
-# PhosCrosstalk
+# phoskintime-ude
 
-Two hybrid mechanistic–neural ODE models of phosphorylation dynamics, handed over to
-PhosKinTime. Both start from the same mechanistic system
+**Find what a fitted [PhosKinTime](https://github.com/bibymaths/phoskintime) model misses.**
+
+You have a model that PhosKinTime has fitted. Where does it still disagree with the
+data, and which reaction is the likely place? `phoskintime-ude` answers that without
+touching a single fitted parameter.
 
 \[
-\dot{x}(t) = f_{\text{mech}}\bigl(x(t), \theta, t;\; k_{\text{act}}(t),\, s_{\text{prod}}(t)\bigr)
+v_r(x, t) \;=\; v_r^{\text{fitted}}(x, t;\theta^\star)\cdot e^{\,g_r(x,t)},
+\qquad \theta^\star \text{ frozen}
 \]
 
-and differ in **where the neural network enters**.
-
-| | Neural latent-rate ODE (`node`) | Universal differential equation (`ude`) |
-|---|---|---|
-| Right-hand side | \(f_{\text{mech}}(x,\theta,t;\hat k_\phi(t), \hat s_\phi(t))\) | \(f_{\text{mech}}(x,\theta,t) + g_\phi(x,t)\) |
-| Network replaces or adds | replaces two forcing functions | adds a correction to every state |
-| Network depends on state | no | yes |
-| Mechanistic parameters | frozen, or refined jointly | fitted jointly with \(\phi\) |
-| Theory | [Neural latent-rate ODE](theory/neural-ode.md) | [Universal differential equation](theory/ude.md) |
+A small neural network \(g\) multiplies the reaction rates. Only its weights are
+trained. Reactions that need a large \(g\) are where the mechanism falls short.
 
 ```mermaid
 flowchart LR
-  D[Time series and networks] --> R["Forcings k_act(t), s_prod(t)"]
-  R --> F["Mechanistic ODE f_mech"]
-  F --> N["node: networks replace the forcings"]
-  F --> U["ude: network adds g_φ(x,t)"]
-  N --> S[Differentiable solve and loss]
-  U --> S
-  S --> H[Hand-over to PhosKinTime]
+  P[PhosKinTime fit] --> E["export petab"]
+  E --> C{"parity: JAX model = fitted model?"}
+  C -- yes --> T["train g, parameters frozen"]
+  C -- no --> S[stop]
+  T --> R[ranked reactions]
+  R --> M[propose a mechanism change]
+  M --> P
 ```
 
-!!! warning "Not validated"
-    Tests show the reference implementation reproduces the earlier code on small
-    synthetic inputs. No training on experimental measurements was run.
+- [Quick start](quickstart.md)
+- [Method](method.md)
+- [Interpreting results](interpreting.md), before you trust a ranking
 
-!!! note "About the name PINN"
-    The model formerly called "PINN" has no physics-informed residual loss. Every
-    training loss integrates the ODE, so it is a universal differential equation.
+!!! warning "Not validated on real data"
+    Tests use a small synthetic model. A planted error is recovered there; nothing is
+    known yet about performance on real data or large models.

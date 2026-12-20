@@ -1,60 +1,35 @@
 [project]
-site_name = "PhosCrosstalk"
-site_description = "Hybrid mechanistic-neural ODE models of phosphorylation dynamics, handed over to PhosKinTime."
-site_url = "https://bibymaths.github.io/phoscrosstalk/"
-repo_url = "https://github.com/bibymaths/phoscrosstalk"
-repo_name = "bibymaths/phoscrosstalk"
+site_name = "phoskintime-ude"
+site_description = "Find what a fitted PhosKinTime model misses, with every fitted parameter frozen."
+site_url = "https://bibymaths.github.io/phoskintime-ude/"
+repo_url = "https://github.com/bibymaths/phoskintime-ude"
+repo_name = "bibymaths/phoskintime-ude"
 edit_uri = "edit/main/docs/"
-copyright = "Copyright &copy; Abhinav Mishra. BSD 3-Clause."
-extra_javascript = [
-  "javascripts/mathjax.js",
-  "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
-]
+copyright = 'Copyright &copy; Abhinav Mishra. BSD 3-Clause. Part of the <a href="https://github.com/bibymaths/phoskintime">PhosKinTime</a> ecosystem.'
+extra_css = ["stylesheets/brand.css"]
+extra_javascript = ["javascripts/mathjax.js", "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"]
 nav = [
   { "Home" = "index.md" },
-  { "Get started" = [
-    "get-started/installation.md",
-    "get-started/quickstart.md",
-  ] },
-  { "Theory" = [
-    "theory/index.md",
-    "theory/mechanistic.md",
-    "theory/neural-ode.md",
-    "theory/ude.md",
-    "theory/numerics.md",
-  ] },
-  { "Guide" = [
-    "guide/inputs.md",
-    "guide/configuration.md",
-    "guide/outputs.md",
-    "guide/limitations.md",
-    "guide/verification.md",
-  ] },
-  { "PhosKinTime" = "integration.md" },
-  { "API reference" = [
-    "api/index.md",
-    "api/node.md",
-    "api/ude.md",
-    "api/core.md",
-  ] },
-  { "References" = "references.md" },
+  { "Quick start" = "quickstart.md" },
+  { "Method" = "method.md" },
+  { "Interpreting results" = "interpreting.md" },
+  { "PhosKinTime ecosystem" = "ecosystem.md" },
+  { "API reference" = "api.md" },
+  { "Limitations" = "limitations.md" },
 ]
 
 [project.theme]
 language = "en"
+logo = "assets/brand/logo.svg"
+favicon = "assets/brand/favicon.svg"
 features = [
-  "content.code.annotate",
   "content.code.copy",
   "content.tabs.link",
-  "content.tooltips",
   "navigation.footer",
-  "navigation.indexes",
   "navigation.instant",
   "navigation.path",
-  "navigation.sections",
   "navigation.tabs",
   "navigation.top",
-  "navigation.tracking",
   "search.highlight",
   "toc.follow",
 ]
@@ -62,42 +37,41 @@ features = [
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to light mode"
 
 [project.plugins.mkdocstrings.handlers.python]
-paths = ["handover/src"]
+paths = ["src"]
 
 [project.plugins.mkdocstrings.handlers.python.options]
-docstring_style = "auto"
-show_source = true
+docstring_style = "google"
 show_root_heading = true
 show_root_full_path = false
-heading_level = 2
 members_order = "source"
 separate_signature = true
 show_signature_annotations = true
 merge_init_into_class = true
+heading_level = 2
 
 [project.markdown_extensions]
-abbr = {}
 admonition = {}
 attr_list = {}
-def_list = {}
-footnotes = {}
 md_in_html = {}
 tables = {}
 toc.permalink = true
 pymdownx.arithmatex.generic = true
 pymdownx.details = {}
-pymdownx.highlight.anchor_linenums = true
-pymdownx.inlinehilite = {}
+pymdownx.highlight = {}
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]

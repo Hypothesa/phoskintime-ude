@@ -1,0 +1,88 @@
+# Release on a vX.Y.Z tag (the tag ruleset makes a pushed v* tag permanent).
+#   check:  tools/check_release.py (the tag is the version everywhere, dated changelog, release notes),
+#           then the tests on Python 3.12 and 3.14. Nothing is built if this fails.
+#   build:  sdist and wheel, twine check, and a smoke test of the installed wheel in a clean environment,
+#           from a folder outside any clone.
+#   github-release: the GitHub release with the release notes and the built files. Zenodo archives it if its GitHub
+#           integration is on for this repository (.zenodo.json holds the metadata).
+#   pypi:   upload to PyPI as phoskintime-ude by trusted publishing (OIDC) from the GitHub environment `pypi`; no token
+#           is stored. The PyPI project must list this repository, this workflow (release.yml) and the environment `pypi`
+#           as a trusted publisher.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - name: Release check
+        run: python3 tools/check_release.py "$GITHUB_REF_NAME"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with: { enable-cache: false }   # a release is never built from a cache another workflow wrote
+      - run: uv python install 3.12 3.14
+      - run: uv run --locked --extra dev --python 3.12 pytest -q -rs
+      - run: uv run --locked --extra dev --python 3.14 pytest -q -rs
+
+  build:
+    name: build
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with: { enable-cache: false }   # a release is never built from a cache another workflow wrote
+      - run: uv python install 3.14
+      - run: uv build --out-dir dist
+      - run: uvx twine check dist/*
+      # Nothing passes unless the installed wheel imports from a folder outside any clone
+      - name: Smoke-test the installed wheel
+        run: |
+          uv venv --python 3.14 "$RUNNER_TEMP/smoke"
+          uv pip install --python "$RUNNER_TEMP/smoke/bin/python" dist/*.whl
+          mkdir -p "$RUNNER_TEMP/elsewhere" && cd "$RUNNER_TEMP/elsewhere"
+          "$RUNNER_TEMP/smoke/bin/python" -c "import phoskintime_ude; print('phoskintime_ude imported')"
+          "$RUNNER_TEMP/smoke/bin/phoskintime-ude" --help
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with: { name: dist, path: dist/, if-no-files-found: error }
+
+  github-release:
+    name: github-release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # create the GitHub release and attach the built files
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with: { name: dist, path: dist/ }
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag \
+            --title "phoskintime-ude ${GITHUB_REF_NAME#v}" --notes-file "release-notes/${GITHUB_REF_NAME}.md"
+
+  pypi:
+    name: pypi
+    needs: github-release
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/phoskintime-ude
+    permissions:
+      id-token: write   # trusted publishing: PyPI accepts this job's OIDC token instead of a stored API token
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with: { name: dist, path: dist/ }
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3

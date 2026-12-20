@@ -1,0 +1,31 @@
+{
+  "run": "results",
+  "model_code": 0,
+  "observation_model": "linear_fc_mse",
+  "objective_at_theta_hat": 0.07899100533536645,
+  "breakdown": {
+    "protein": 0.023582220976977746,
+    "mrna": 0.009359515988665915,
+    "phospho": 0.04121359383987185,
+    "prior": 0.0048356745298509364
+  },
+  "data_term": 0.0741553308055155,
+  "prior_term": 0.0048356745298509364,
+  "n_measurements": 128,
+  "rhs_check": {
+    "tested_times": [
+      0.0,
+      0.25,
+      0.5
+    ],
+    "max_abs_rhs_error": 3.774758283725532e-15,
+    "reference": "roadrunner on the written SBML"
+  },
+  "observable_self_check_max_rel": 0.0,
+  "rna_reference_time": 4.0,
+  "parameterisation": "softplus",
+  "constant_offset_note": "PEtab \u2212llh = data_term_factor \u00d7 data term + \u03a3_rows [ln \u03c3_m + \u00bd ln 2\u03c0] (linear model; data_term_factor = 1/(2 noise_variance), 1 at the default \u00bd)",
+  "noise_variance": 0.5,
+  "data_term_factor": 1.0,
+  "constant_offset": 322.1310430046413
+}

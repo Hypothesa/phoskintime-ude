@@ -1,39 +1,77 @@
-name: CI
-
+name: ci
 on:
   push:
-    tags:
-      - "v*"
-
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  test:
+  lint:
+    name: lint
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Ensure tag commit is on main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - run: uvx ruff@0.17.8 check
+  test:
+    name: test (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - run: uv python install ${{ matrix.python }}
+      # --locked: fail if uv.lock does not match pyproject.toml, instead of updating it
+      - run: uv sync --locked --extra dev --python ${{ matrix.python }}
+      - run: uv run --locked --extra dev --python ${{ matrix.python }} pytest -q -rs
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - run: uv python install 3.14
+      - run: uv build --out-dir dist
+      - run: uvx twine check dist/*
+      # Nothing passes unless the installed wheel imports from a folder outside any clone
+      - name: Smoke-test the installed wheel
         run: |
-          git fetch origin main
-          git branch -r --contains "$GITHUB_SHA" | grep -q "origin/main"
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-
-      - name: Install package with dev extras
-        run: uv sync --locked --extra dev
-
-      - name: Run tests with coverage
-        run: uv run pytest
+          uv venv --python 3.14 "$RUNNER_TEMP/smoke"
+          uv pip install --python "$RUNNER_TEMP/smoke/bin/python" dist/*.whl
+          mkdir -p "$RUNNER_TEMP/elsewhere" && cd "$RUNNER_TEMP/elsewhere"
+          "$RUNNER_TEMP/smoke/bin/python" -c "import phoskintime_ude; print('phoskintime_ude imported')"
+          "$RUNNER_TEMP/smoke/bin/phoskintime-ude" --help
+  release-consistency:
+    name: release-consistency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - run: python3 tools/check_release.py --consistency
+  docs-build:
+    name: docs-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - run: uv sync --locked --extra docs --python 3.14
+      - run: uv run --locked --extra docs zensical build --strict --clean
+  dependency-review:
+    name: dependency-review
+    # The action needs a public repository (or a paid plan)
+    if: github.event_name == 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
