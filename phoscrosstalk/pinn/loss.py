@@ -21,7 +21,7 @@ Two regularisation strategies are supported (pinn_cfg.regularize):
 
 from __future__ import annotations
 
-from phoscrosstalk.logger import get_logger
+from phoscrosstalk.core.logger import get_logger
 
 import diffrax
 import equinox as eqx
@@ -29,10 +29,10 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from phoscrosstalk.config import ModelDims
-from phoscrosstalk.mechanisms import compute_prev_site_idx
-from phoscrosstalk.simulation import build_full_A0
-from phoscrosstalk.solver_config import (
+from phoscrosstalk.core.config import ModelDims
+from phoscrosstalk.core.mechanisms import compute_prev_site_idx
+from phoscrosstalk.core.state import build_full_A0
+from phoscrosstalk.core.solver import (
     make_diffrax_adjoint,
     make_diffrax_solver,
     make_stepsize_controller,

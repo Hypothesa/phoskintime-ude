@@ -21,9 +21,9 @@ import numpy as np
 import optax
 import optimistix as optx
 
-from phoscrosstalk.config import ModelDims
-from phoscrosstalk.logger import get_logger
-from phoscrosstalk.optimization import create_bounds
+from phoscrosstalk.core.config import ModelDims
+from phoscrosstalk.core.logger import get_logger
+from phoscrosstalk.core.bounds import create_bounds
 from phoscrosstalk.pinn.config import get_pinn_cfg
 from phoscrosstalk.pinn.loss import make_pinn_loss_fn
 from phoscrosstalk.pinn.model import PINNAugmentation
@@ -569,9 +569,9 @@ def run_pinn_pipeline(
     try:
         from phoscrosstalk.pinn.rhs import make_combined_rhs
         import diffrax
-        from phoscrosstalk.mechanisms import compute_prev_site_idx
-        from phoscrosstalk.simulation import build_full_A0
-        from phoscrosstalk.solver_config import (
+        from phoscrosstalk.core.mechanisms import compute_prev_site_idx
+        from phoscrosstalk.core.state import build_full_A0
+        from phoscrosstalk.core.solver import (
             make_diffrax_adjoint,
             make_diffrax_solver,
             make_stepsize_controller,

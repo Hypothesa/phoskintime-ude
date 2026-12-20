@@ -38,10 +38,10 @@ import numpy as np
 import optimistix as optx
 import optax
 
-from phoscrosstalk.config import ModelDims
-from phoscrosstalk.logger import get_logger
-from phoscrosstalk.mechanisms import compute_prev_site_idx, make_rhs
-from phoscrosstalk.simulation import build_full_A0
+from phoscrosstalk.core.config import ModelDims
+from phoscrosstalk.core.logger import get_logger
+from phoscrosstalk.core.mechanisms import compute_prev_site_idx, make_rhs
+from phoscrosstalk.core.state import build_full_A0
 
 logger = get_logger().logger
 
@@ -2394,7 +2394,7 @@ def run_neural_latent_rate_refinement(
     # ------------------------------------------------------------------
     if jaxpr_out_dir is not None:
         from pathlib import Path as _Path
-        from phoscrosstalk.jaxpr_reporter import capture_and_save_jaxpr
+        from phoscrosstalk.core.jaxpr import capture_and_save_jaxpr
 
         capture_and_save_jaxpr(
             fn=neural_loss_fn,

@@ -283,7 +283,7 @@ class TestPlotNeuralOdeOverlay:
         pytest.importorskip("diffrax", reason="diffrax required for analysis")
 
     def test_creates_overlay_pngs(self, tmp_path):
-        from phoscrosstalk.analysis import plot_neural_ode_overlay
+        from phoscrosstalk.neural_reports import plot_neural_ode_overlay
 
         K, N, T = 2, 3, 6
         ts = np.linspace(0, 60, T)
@@ -313,7 +313,7 @@ class TestPlotNeuralOdeOverlay:
 
     def test_overlay_with_rna_data(self, tmp_path):
         """Overlay should handle mRNA panel when rna data is provided."""
-        from phoscrosstalk.analysis import plot_neural_ode_overlay
+        from phoscrosstalk.neural_reports import plot_neural_ode_overlay
 
         K, N, T, T_rna = 2, 2, 5, 4
         ts = np.linspace(0, 60, T)
@@ -340,7 +340,7 @@ class TestPlotNeuralOdeOverlay:
 
     def test_overlay_no_proteins_is_noop(self, tmp_path):
         """Empty proteins list should produce no output and not raise."""
-        from phoscrosstalk.analysis import plot_neural_ode_overlay
+        from phoscrosstalk.neural_reports import plot_neural_ode_overlay
 
         ys = _make_small_ys(2, 3, 5)
         plot_neural_ode_overlay(
@@ -367,7 +367,7 @@ class TestSaveNeuralOdeResiduals:
         pytest.importorskip("diffrax", reason="diffrax required for analysis")
 
     def test_creates_residuals_tsv(self, tmp_path):
-        from phoscrosstalk.analysis import save_neural_ode_residuals
+        from phoscrosstalk.neural_reports import save_neural_ode_residuals
 
         K, N, T = 3, 4, 5
         ts = np.linspace(0, 60, T)
@@ -397,7 +397,7 @@ class TestSaveNeuralOdeResiduals:
         assert "residual_mechanistic" in df.columns
 
     def test_phosphosite_rows_have_correct_entity_type(self, tmp_path):
-        from phoscrosstalk.analysis import save_neural_ode_residuals
+        from phoscrosstalk.neural_reports import save_neural_ode_residuals
 
         K, N, T = 2, 3, 4
         ts = np.linspace(0, 60, T)
@@ -423,7 +423,7 @@ class TestSaveNeuralOdeResiduals:
 
     def test_residual_is_neural_minus_observed(self, tmp_path):
         """residual_neural = value_neural - value_observed."""
-        from phoscrosstalk.analysis import save_neural_ode_residuals
+        from phoscrosstalk.neural_reports import save_neural_ode_residuals
 
         K, N, T = 2, 2, 3
         ts = np.array([0.0, 10.0, 20.0])
@@ -459,7 +459,7 @@ class TestSaveNeuralOdeResiduals:
 
     def test_mrna_rows_included_when_rna_data_provided(self, tmp_path):
         """mRNA rows should be written when t_rna and rna_obs_matched are provided."""
-        from phoscrosstalk.analysis import save_neural_ode_residuals
+        from phoscrosstalk.neural_reports import save_neural_ode_residuals
 
         K, N, T, T_rna = 2, 2, 3, 4
         ts = np.linspace(0, 30, T)
@@ -501,7 +501,7 @@ class TestPlotNeuralResiduals:
         pytest.importorskip("diffrax", reason="diffrax required for analysis")
 
     def test_creates_heatmap_png(self, tmp_path):
-        from phoscrosstalk.analysis import save_neural_ode_residuals, plot_neural_residuals
+        from phoscrosstalk.neural_reports import save_neural_ode_residuals, plot_neural_residuals
 
         K, N, T = 2, 4, 5
         ts = np.linspace(0, 60, T)
@@ -527,7 +527,7 @@ class TestPlotNeuralResiduals:
         assert (tmp_path / "neural_residuals_heatmap_phospho.png").exists()
 
     def test_creates_scatter_png_when_mech_residuals_present(self, tmp_path):
-        from phoscrosstalk.analysis import save_neural_ode_residuals, plot_neural_residuals
+        from phoscrosstalk.neural_reports import save_neural_ode_residuals, plot_neural_residuals
 
         K, N, T = 2, 3, 4
         ts = np.linspace(0, 60, T)
@@ -553,7 +553,7 @@ class TestPlotNeuralResiduals:
 
     def test_graceful_when_no_tsv(self, tmp_path):
         """plot_neural_residuals should not raise when the TSV is missing."""
-        from phoscrosstalk.analysis import plot_neural_residuals
+        from phoscrosstalk.neural_reports import plot_neural_residuals
 
         plot_neural_residuals(str(tmp_path))
         # No PNG should be created (nothing to plot).
@@ -580,7 +580,7 @@ class TestRealProductionCodePaths:
         """save_neural_ode_residuals must populate value_observed from A_scaled
         for proteins in prot_idx_for_A — exercises the real indexing code path.
         """
-        from phoscrosstalk.analysis import save_neural_ode_residuals
+        from phoscrosstalk.neural_reports import save_neural_ode_residuals
 
         K, N, T = 3, 2, 5
         ts = np.linspace(0, 60, T)
@@ -629,7 +629,7 @@ class TestRealProductionCodePaths:
         """save_neural_ode_residuals must populate value_neural from R_sim
         when ys contains 'R_sim' — exercises the real code path.
         """
-        from phoscrosstalk.analysis import save_neural_ode_residuals
+        from phoscrosstalk.neural_reports import save_neural_ode_residuals
 
         K, N, T, T_rna = 2, 2, 4, 5
         ts = np.linspace(0, 60, T)
@@ -675,7 +675,7 @@ class TestRealProductionCodePaths:
         """When ts and t_protein grids differ, observed values should be
         looked up via nearest-index mapping rather than direct indexing.
         """
-        from phoscrosstalk.analysis import save_neural_ode_residuals
+        from phoscrosstalk.neural_reports import save_neural_ode_residuals
 
         N, T_neural, T_prot = 1, 3, 5
         ts = np.array([0.0, 30.0, 60.0])  # neural time axis (3 pts)

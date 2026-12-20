@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from phoscrosstalk.config import ModelDims
+from phoscrosstalk.core.config import ModelDims
 
 
 @pytest.fixture

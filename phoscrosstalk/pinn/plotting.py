@@ -20,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from phoscrosstalk.pinn.utils import state_labels
-from phoscrosstalk.logger import get_logger
+from phoscrosstalk.core.logger import get_logger
 
 _logger = get_logger().logger
 

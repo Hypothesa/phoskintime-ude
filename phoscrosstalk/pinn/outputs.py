@@ -15,7 +15,7 @@ import os
 import numpy as np
 import pandas as pd
 
-from phoscrosstalk.logger import get_logger
+from phoscrosstalk.core.logger import get_logger
 from phoscrosstalk.pinn.utils import state_labels, safe_to_numpy
 
 _logger = get_logger().logger

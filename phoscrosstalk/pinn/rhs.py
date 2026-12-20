@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import jax.numpy as jnp
 
-from phoscrosstalk.mechanisms import make_rhs
+from phoscrosstalk.core.mechanisms import make_rhs
 
 
 def make_combined_rhs(

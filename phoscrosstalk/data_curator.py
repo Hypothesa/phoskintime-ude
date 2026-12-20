@@ -16,7 +16,7 @@ import networkx as nx
 import pandas as pd
 import requests
 
-from phoscrosstalk.logger import get_logger
+from phoscrosstalk.core.logger import get_logger
 
 logger = get_logger()
 
