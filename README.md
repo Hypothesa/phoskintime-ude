@@ -60,7 +60,7 @@ uv run pytest
 uv sync --locked --extra docs && uv run zensical serve
 ```
 
-This repository was PhosCrosstalk. Its hybrid models are kept under the git tag
+Earlier hybrid models that lived in this repository are kept under the git tag
 `archive/hybrid-models`.
 
 ## Citation and licence

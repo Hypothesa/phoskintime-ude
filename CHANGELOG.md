@@ -11,5 +11,5 @@ Planned as 0.1.0, the first release. Not validated on real data.
 - A report of which reactions the mechanism gets wrong.
 
 ### Changed
-- The repository was converted from PhosCrosstalk. The earlier hybrid models are kept under the git tag
+- The repository was converted into this package. The earlier hybrid models are kept under the git tag
   `archive/hybrid-models`.
