@@ -8,14 +8,23 @@ Covers:
 - load_site_data returns correct shapes on valid minimal input
 """
 
+
 import os
+
+
 import tempfile
 
+
 import numpy as np
+
+
 import pandas as pd
+
+
 import pytest
 
-from phoscrosstalk.data_loader import (
+
+from phoscrosstalk.core.data_io import (
     apply_scaling,
     build_alpha_laplacian_from_unified_graph,
     build_C_matrices_from_db,
@@ -25,13 +34,8 @@ from phoscrosstalk.data_loader import (
     row_normalize,
 )
 
-# Number of time points used throughout the test suite.
-# Matches the example time-point array that tests supply explicitly.
-_N_TP = 14
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+_N_TP = 14
 
 
 def _make_valid_csv(path, n_sites=3, n_timepoints=None):
@@ -52,11 +56,6 @@ def _make_valid_csv(path, n_sites=3, n_timepoints=None):
 def _make_timepoints(n=_N_TP):
     """Return a valid strictly-increasing time-point list of length *n*."""
     return list(range(n))
-
-
-# ---------------------------------------------------------------------------
-# load_site_data
-# ---------------------------------------------------------------------------
 
 
 def test_load_site_data_missing_file():
@@ -128,29 +127,14 @@ def test_load_site_data_valid(tmp_path):
     assert A_proteins is None
 
 
-# ---------------------------------------------------------------------------
-# load_kinase_site_matrix
-# ---------------------------------------------------------------------------
-
-
 def test_load_kinase_site_matrix_missing_file():
     with pytest.raises(FileNotFoundError, match="not found"):
         load_kinase_site_matrix("/nonexistent/kinase.tsv", ["PROT1_S1"])
 
 
-# ---------------------------------------------------------------------------
-# build_kinase_site_from_kea
-# ---------------------------------------------------------------------------
-
-
 def test_build_kinase_site_from_kea_missing_file():
     with pytest.raises(FileNotFoundError, match="not found"):
         build_kinase_site_from_kea("/nonexistent/kea.tsv", ["PROT1_S1"])
-
-
-# ---------------------------------------------------------------------------
-# build_C_matrices_from_db
-# ---------------------------------------------------------------------------
 
 
 def test_build_c_matrices_missing_intra():
@@ -189,19 +173,9 @@ def test_build_c_matrices_missing_inter(tmp_path):
         )
 
 
-# ---------------------------------------------------------------------------
-# build_alpha_laplacian_from_unified_graph
-# ---------------------------------------------------------------------------
-
-
 def test_build_alpha_laplacian_missing_pkl():
     with pytest.raises(FileNotFoundError, match="not found"):
         build_alpha_laplacian_from_unified_graph("/nonexistent/graph.pkl", ["K1"])
-
-
-# ---------------------------------------------------------------------------
-# apply_scaling
-# ---------------------------------------------------------------------------
 
 
 def test_apply_scaling_unknown_mode():
@@ -223,11 +197,6 @@ def test_apply_scaling_minmax_range():
     assert float(P[0, -1]) == pytest.approx(1.0)
 
 
-# ---------------------------------------------------------------------------
-# row_normalize
-# ---------------------------------------------------------------------------
-
-
 def test_row_normalize_basic():
     C = np.array([[2.0, 2.0], [0.0, 0.0]])
     Cn = row_normalize(C)
@@ -236,13 +205,8 @@ def test_row_normalize_basic():
     assert np.all(np.isfinite(Cn))
 
 
-# ---------------------------------------------------------------------------
-# load_rna_data tests
-# ---------------------------------------------------------------------------
-
-
 def test_load_rna_data_valid(tmp_path):
-    from phoscrosstalk.data_loader import load_rna_data
+    from phoscrosstalk.core.data_io import load_rna_data
 
     df = pd.DataFrame(
         {
@@ -263,14 +227,14 @@ def test_load_rna_data_valid(tmp_path):
 
 
 def test_load_rna_data_missing_file():
-    from phoscrosstalk.data_loader import load_rna_data
+    from phoscrosstalk.core.data_io import load_rna_data
 
     with pytest.raises(FileNotFoundError):
         load_rna_data("/nonexistent/path/rna.csv")
 
 
 def test_load_rna_data_too_few_time_cols(tmp_path):
-    from phoscrosstalk.data_loader import load_rna_data
+    from phoscrosstalk.core.data_io import load_rna_data
 
     df = pd.DataFrame({"gene": ["EGFR"], "0": [1.0]})
     p = tmp_path / "rna_bad.csv"
@@ -281,7 +245,7 @@ def test_load_rna_data_too_few_time_cols(tmp_path):
 
 
 def test_load_rna_data_nan_values(tmp_path):
-    from phoscrosstalk.data_loader import load_rna_data
+    from phoscrosstalk.core.data_io import load_rna_data
 
     df = pd.DataFrame({"gene": ["EGFR"], "0": [float("nan")], "10": [1.0]})
     p = tmp_path / "rna_nan.csv"
@@ -291,13 +255,8 @@ def test_load_rna_data_nan_values(tmp_path):
         load_rna_data(str(p))
 
 
-# ---------------------------------------------------------------------------
-# load_tf_network tests
-# ---------------------------------------------------------------------------
-
-
 def test_load_tf_network_valid(tmp_path):
-    from phoscrosstalk.data_loader import load_tf_network
+    from phoscrosstalk.core.data_io import load_tf_network
 
     df = pd.DataFrame(
         {"source": ["EGFR", "AKT1"], "target": ["MAPK1", "MAPK1"], "weight": [0.5, 1.0]}
@@ -311,7 +270,7 @@ def test_load_tf_network_valid(tmp_path):
 
 
 def test_load_tf_network_default_weight(tmp_path):
-    from phoscrosstalk.data_loader import load_tf_network
+    from phoscrosstalk.core.data_io import load_tf_network
 
     df = pd.DataFrame({"source": ["EGFR"], "target": ["MAPK1"]})
     p = tmp_path / "tf_no_weight.csv"
@@ -322,7 +281,7 @@ def test_load_tf_network_default_weight(tmp_path):
 
 
 def test_load_tf_network_missing_column(tmp_path):
-    from phoscrosstalk.data_loader import load_tf_network
+    from phoscrosstalk.core.data_io import load_tf_network
 
     df = pd.DataFrame({"src": ["EGFR"], "tgt": ["MAPK1"]})
     p = tmp_path / "tf_bad.csv"
@@ -333,7 +292,7 @@ def test_load_tf_network_missing_column(tmp_path):
 
 
 def test_load_tf_network_warns_on_unknown_tf(tmp_path, recwarn):
-    from phoscrosstalk.data_loader import load_tf_network
+    from phoscrosstalk.core.data_io import load_tf_network
 
     df = pd.DataFrame({"source": ["UNKNOWN_GENE"], "target": ["MAPK1"]})
     p = tmp_path / "tf_warn.csv"
@@ -344,13 +303,8 @@ def test_load_tf_network_warns_on_unknown_tf(tmp_path, recwarn):
     assert len(result) == 1
 
 
-# ---------------------------------------------------------------------------
-# build_tf_prot_weights tests
-# ---------------------------------------------------------------------------
-
-
 def test_build_tf_prot_weights_shape():
-    from phoscrosstalk.data_loader import build_tf_prot_weights
+    from phoscrosstalk.core.data_io import build_tf_prot_weights
 
     tf_net_df = pd.DataFrame(
         {"source": ["EGFR", "EGFR"], "target": ["MAPK1", "AKT1"], "weight": [1.0, 0.5]}
