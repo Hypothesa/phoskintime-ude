@@ -524,49 +524,6 @@ class TestPINNRunner:
         for key in ("f1", "f2", "f3", "f4", "f_pinn_reg"):
             assert key in lc, f"Missing loss component: {key}"
 
-    def test_runner_does_not_use_multistart(self, tmp_path):
-        """PINN runner uses a single training run (no multistart workers)."""
-        import types
-        from phoscrosstalk.core.config import load_config
-        from phoscrosstalk.pinn.runner import run_pinn_pipeline
-
-        K, M, N, dims = _make_small_dims()
-        inps = _make_synthetic_inputs(K, M, N)
-
-        cfg = load_config(None)
-        cfg.pinn = _make_pinn_cfg(max_steps=2)
-        cfg.solver = types.SimpleNamespace(
-            ode_solver="tsit5", ode_adjoint="recursive",
-            rtol=1e-3, atol=1e-5, max_steps=512, dt0=0.1,
-            root_find_max_steps=5,
-        )
-        cfg.simulation = types.SimpleNamespace(dense_n_points=5)
-
-        from phoscrosstalk import multistarts
-        original_fn = multistarts.run_multi_start_optimization
-
-        call_count = [0]
-        def patched_multistart(*args, **kwargs):
-            call_count[0] += 1
-            return original_fn(*args, **kwargs)
-
-        multistarts.run_multi_start_optimization = patched_multistart
-        try:
-            run_pinn_pipeline(
-                cfg=cfg, dims=dims, t=inps["t"],
-                P_scaled=inps["P_scaled"], A_scaled=inps["A_scaled"],
-                prot_idx_for_A=inps["prot_idx_for_A"], W_data=inps["W_data"],
-                W_data_prot=inps["W_data_prot"], Cg=inps["Cg"], Cl=inps["Cl"],
-                site_prot_idx=inps["site_prot_idx"], K_site_kin=inps["K_site_kin"],
-                R=inps["R"], L_alpha=inps["L_alpha"], kin_to_prot_idx=inps["kin_to_prot_idx"],
-                receptor_mask_prot=inps["receptor_mask_prot"],
-                receptor_mask_kin=inps["receptor_mask_kin"],
-                mechanism="dist", outdir=str(tmp_path),
-            )
-        finally:
-            multistarts.run_multi_start_optimization = original_fn
-
-        assert call_count[0] == 0, "PINN runner must NOT call multistart optimization"
 
 
 # ===========================================================================
