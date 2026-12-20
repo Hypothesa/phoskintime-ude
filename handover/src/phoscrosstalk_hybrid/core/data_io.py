@@ -11,7 +11,7 @@ import sqlite3
 import numpy as np
 import pandas as pd
 
-from phoscrosstalk.core.logger import get_logger
+from phoscrosstalk_hybrid.core.logger import get_logger
 
 logger = get_logger()
 

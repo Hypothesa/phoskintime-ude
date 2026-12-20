@@ -21,22 +21,21 @@ Two regularisation strategies are supported (pinn_cfg.regularize):
 
 from __future__ import annotations
 
-from phoscrosstalk.core.logger import get_logger
-
 import diffrax
 import equinox as eqx
 import jax
 import jax.numpy as jnp
 import numpy as np
-
-from phoscrosstalk.core.config import ModelDims
-from phoscrosstalk.core.mechanisms import compute_prev_site_idx
-from phoscrosstalk.core.state import build_full_A0
-from phoscrosstalk.core.solver import (
+from phoscrosstalk_hybrid.core.config import ModelDims
+from phoscrosstalk_hybrid.core.logger import get_logger
+from phoscrosstalk_hybrid.core.mechanisms import compute_prev_site_idx
+from phoscrosstalk_hybrid.core.solver import (
     make_diffrax_adjoint,
     make_diffrax_solver,
     make_stepsize_controller,
 )
+from phoscrosstalk_hybrid.core.state import build_full_A0
+
 from phoscrosstalk.pinn.rhs import make_combined_rhs
 
 _logger = get_logger().logger

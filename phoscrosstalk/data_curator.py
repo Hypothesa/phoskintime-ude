@@ -15,8 +15,7 @@ from pathlib import Path
 import networkx as nx
 import pandas as pd
 import requests
-
-from phoscrosstalk.core.logger import get_logger
+from phoscrosstalk_hybrid.core.logger import get_logger
 
 logger = get_logger()
 

@@ -13,9 +13,9 @@ the mechanistic RHS.
 
 from __future__ import annotations
 
+import equinox as eqx
 import jax
 import jax.numpy as jnp
-import equinox as eqx
 
 # Activation map — all supported string keys.
 _ACTIVATIONS = {

@@ -20,10 +20,10 @@ import jax.numpy as jnp
 import numpy as np
 import optax
 import optimistix as optx
+from phoscrosstalk_hybrid.core.bounds import create_bounds
+from phoscrosstalk_hybrid.core.config import ModelDims
+from phoscrosstalk_hybrid.core.logger import get_logger
 
-from phoscrosstalk.core.config import ModelDims
-from phoscrosstalk.core.logger import get_logger
-from phoscrosstalk.core.bounds import create_bounds
 from phoscrosstalk.pinn.config import get_pinn_cfg
 from phoscrosstalk.pinn.loss import make_pinn_loss_fn
 from phoscrosstalk.pinn.model import PINNAugmentation
@@ -567,15 +567,16 @@ def run_pinn_pipeline(
     ts_sim: np.ndarray | None = None
     ys_sim: np.ndarray | None = None
     try:
-        from phoscrosstalk.pinn.rhs import make_combined_rhs
         import diffrax
-        from phoscrosstalk.core.mechanisms import compute_prev_site_idx
-        from phoscrosstalk.core.state import build_full_A0
-        from phoscrosstalk.core.solver import (
+        from phoscrosstalk_hybrid.core.mechanisms import compute_prev_site_idx
+        from phoscrosstalk_hybrid.core.solver import (
             make_diffrax_adjoint,
             make_diffrax_solver,
             make_stepsize_controller,
         )
+        from phoscrosstalk_hybrid.core.state import build_full_A0
+
+        from phoscrosstalk.pinn.rhs import make_combined_rhs
 
         sim_cfg = getattr(cfg, "simulation", None)
         dense_n = int(getattr(sim_cfg, "dense_n_points", 200)) if sim_cfg else 200

@@ -10,11 +10,10 @@ Contains:
 
 from __future__ import annotations
 
-import numpy as np
-
+import equinox as eqx
 import jax
 import jax.numpy as jnp
-import equinox as eqx
+import numpy as np
 
 
 def state_labels(

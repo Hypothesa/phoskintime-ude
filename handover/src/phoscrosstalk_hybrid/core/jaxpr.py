@@ -11,7 +11,7 @@ no-ops when `save_jaxpr_reports = false` (the default) in config.toml.
 
 Usage::
 
-    from phoscrosstalk.core.jaxpr import capture_and_save_jaxpr
+    from phoscrosstalk_hybrid.core.jaxpr import capture_and_save_jaxpr
     from pathlib import Path
 
     capture_and_save_jaxpr(

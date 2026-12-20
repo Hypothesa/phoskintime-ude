@@ -14,8 +14,7 @@ so that gradients flow through it correctly via eqx.filter_value_and_grad.
 from __future__ import annotations
 
 import jax.numpy as jnp
-
-from phoscrosstalk.core.mechanisms import make_rhs
+from phoscrosstalk_hybrid.core.mechanisms import make_rhs
 
 
 def make_combined_rhs(

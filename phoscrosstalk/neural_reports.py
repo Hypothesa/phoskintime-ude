@@ -16,8 +16,7 @@ matplotlib.use("Agg")
 
 
 from matplotlib import pyplot as plt
-
-from phoscrosstalk.core.logger import get_logger
+from phoscrosstalk_hybrid.core.logger import get_logger
 
 logger = get_logger()
 

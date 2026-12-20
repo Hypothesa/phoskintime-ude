@@ -24,7 +24,7 @@ import pandas as pd
 import pytest
 
 
-from phoscrosstalk.core.data_io import (
+from phoscrosstalk_hybrid.core.data_io import (
     apply_scaling,
     build_alpha_laplacian_from_unified_graph,
     build_C_matrices_from_db,
@@ -206,7 +206,7 @@ def test_row_normalize_basic():
 
 
 def test_load_rna_data_valid(tmp_path):
-    from phoscrosstalk.core.data_io import load_rna_data
+    from phoscrosstalk_hybrid.core.data_io import load_rna_data
 
     df = pd.DataFrame(
         {
@@ -227,14 +227,14 @@ def test_load_rna_data_valid(tmp_path):
 
 
 def test_load_rna_data_missing_file():
-    from phoscrosstalk.core.data_io import load_rna_data
+    from phoscrosstalk_hybrid.core.data_io import load_rna_data
 
     with pytest.raises(FileNotFoundError):
         load_rna_data("/nonexistent/path/rna.csv")
 
 
 def test_load_rna_data_too_few_time_cols(tmp_path):
-    from phoscrosstalk.core.data_io import load_rna_data
+    from phoscrosstalk_hybrid.core.data_io import load_rna_data
 
     df = pd.DataFrame({"gene": ["EGFR"], "0": [1.0]})
     p = tmp_path / "rna_bad.csv"
@@ -245,7 +245,7 @@ def test_load_rna_data_too_few_time_cols(tmp_path):
 
 
 def test_load_rna_data_nan_values(tmp_path):
-    from phoscrosstalk.core.data_io import load_rna_data
+    from phoscrosstalk_hybrid.core.data_io import load_rna_data
 
     df = pd.DataFrame({"gene": ["EGFR"], "0": [float("nan")], "10": [1.0]})
     p = tmp_path / "rna_nan.csv"
@@ -256,7 +256,7 @@ def test_load_rna_data_nan_values(tmp_path):
 
 
 def test_load_tf_network_valid(tmp_path):
-    from phoscrosstalk.core.data_io import load_tf_network
+    from phoscrosstalk_hybrid.core.data_io import load_tf_network
 
     df = pd.DataFrame(
         {"source": ["EGFR", "AKT1"], "target": ["MAPK1", "MAPK1"], "weight": [0.5, 1.0]}
@@ -270,7 +270,7 @@ def test_load_tf_network_valid(tmp_path):
 
 
 def test_load_tf_network_default_weight(tmp_path):
-    from phoscrosstalk.core.data_io import load_tf_network
+    from phoscrosstalk_hybrid.core.data_io import load_tf_network
 
     df = pd.DataFrame({"source": ["EGFR"], "target": ["MAPK1"]})
     p = tmp_path / "tf_no_weight.csv"
@@ -281,7 +281,7 @@ def test_load_tf_network_default_weight(tmp_path):
 
 
 def test_load_tf_network_missing_column(tmp_path):
-    from phoscrosstalk.core.data_io import load_tf_network
+    from phoscrosstalk_hybrid.core.data_io import load_tf_network
 
     df = pd.DataFrame({"src": ["EGFR"], "tgt": ["MAPK1"]})
     p = tmp_path / "tf_bad.csv"
@@ -292,7 +292,7 @@ def test_load_tf_network_missing_column(tmp_path):
 
 
 def test_load_tf_network_warns_on_unknown_tf(tmp_path, recwarn):
-    from phoscrosstalk.core.data_io import load_tf_network
+    from phoscrosstalk_hybrid.core.data_io import load_tf_network
 
     df = pd.DataFrame({"source": ["UNKNOWN_GENE"], "target": ["MAPK1"]})
     p = tmp_path / "tf_warn.csv"
@@ -304,7 +304,7 @@ def test_load_tf_network_warns_on_unknown_tf(tmp_path, recwarn):
 
 
 def test_build_tf_prot_weights_shape():
-    from phoscrosstalk.core.data_io import build_tf_prot_weights
+    from phoscrosstalk_hybrid.core.data_io import build_tf_prot_weights
 
     tf_net_df = pd.DataFrame(
         {"source": ["EGFR", "EGFR"], "target": ["MAPK1", "AKT1"], "weight": [1.0, 0.5]}

@@ -63,8 +63,7 @@ import pathlib
 from typing import Any
 
 import matplotlib
-
-from phoscrosstalk.core.logger import get_logger
+from phoscrosstalk_hybrid.core.logger import get_logger
 
 matplotlib.use("Agg")
 
