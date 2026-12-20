@@ -2,7 +2,7 @@
 Neural latent-rate ODE: networks, losses, training, export and plots.
 
 Start at :func:`run_neural_latent_rate_refinement`.  The specification is
-``handover/spec_node.md``.
+``handover/SPEC.md``, Part 1.
 """
 
 from phoscrosstalk_hybrid.node.io import (

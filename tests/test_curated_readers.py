@@ -1,5 +1,5 @@
 """
-Regression tests for data_loader.py
+Regression tests for the curated-data readers (core/data_io.py)
 
 Covers:
 - FileNotFoundError raised when input files are missing
@@ -10,20 +10,11 @@ Covers:
 
 
 import os
-
-
 import tempfile
 
-
 import numpy as np
-
-
 import pandas as pd
-
-
 import pytest
-
-
 from phoscrosstalk_hybrid.core.data_io import (
     apply_scaling,
     build_alpha_laplacian_from_unified_graph,
@@ -33,7 +24,6 @@ from phoscrosstalk_hybrid.core.data_io import (
     load_site_data,
     row_normalize,
 )
-
 
 _N_TP = 14
 

@@ -3,7 +3,6 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
-
 from phoscrosstalk_hybrid.core.config import ModelDims
 
 

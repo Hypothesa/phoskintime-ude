@@ -1,94 +1,51 @@
-<p align="center">
-  <img src="docs/assets/logo.png" width="300" alt="PhosCrosstalk logo">
-</p>
-
 # PhosCrosstalk
 
-Global phospho-network ODE modeling with PTM crosstalk, kinase-site priors, and TF/mRNA integration — for computational
-biologists inferring time-series mrna + phosphoproteomics data.
+Curated PTM network data and two hybrid mechanistic-neural ODE models for
+phosphorylation time series. The models are prepared for hand-over to
+[phoskintime](handover/README.md).
 
-## Installation
+This repository was reduced to these parts. The earlier pipeline, app, optimisers
+and analyses are in the git history up to commit `5baae9b`.
 
-After cloning in your favourite IDE, and installing `uv` on your machine:
+## What is here
 
-```bash
-uv sync --all-extras
-```
+| Path | Content |
+|---|---|
+| `handover/` | Specification, integration notes and reference implementation (`src/phoscrosstalk_hybrid`) |
+| `phoscrosstalk/data_curator.py` | Builds `data_curated/` ([docs](docs/curated_data.md)) |
+| `phoscrosstalk/data_manifest.py` | Writes and checks the provenance manifest |
+| `phoscrosstalk/neuralODE.py`, `phoscrosstalk/pinn/` | Old import paths, re-exporting the reference implementation |
+| `notebooks/` | Two demonstration notebooks and synthetic `sample_data/` |
+| `tests/`, `handover/tests/` | Unit tests and golden tests |
 
-## Quick start
+The model called "PINN" in earlier versions is a universal differential equation:
+every training loss integrates the ODE. It is named `ude` in the reference
+implementation.
 
-### 1. Edit config.toml with your data paths and settings.
+## Install and test
 
-#### Minimal config.toml:
-
-```
-
-```toml
-[paths]
-data       = "data_timeseries/input1.csv"
-ptm_intra  = "data_curated/processed/ptm_intra.db"
-ptm_inter  = "data_curated/processed/ptm_inter.db"
-output_dir = "results/run01"
-
-[model]
-mechanism = "dist"
-
-[optimisation]
-n_starts  = 3
-max_steps = 500
-```
-
-### 2. Run the pipeline:
+The locked `jaxlib` has no wheel for CPython 3.15, so name the version:
 
 ```bash
-phoscrosstalk
+uv sync --locked --extra dev --python 3.11
+uv run pytest
 ```
 
-### 3. Run the dashboard:
+## Curated data
+
+`data_curated/` is not in git and must stay out: it derives from PhosphoSitePlus,
+KEA and PTMcode2, whose terms do not allow redistribution.
 
 ```bash
-phoscrosstalk-app
+python -m phoscrosstalk.data_curator --help
+python -m phoscrosstalk.data_manifest --check
 ```
 
-The dashboard has two modes, selectable in the sidebar:
+## Status
 
-#### ⚙️ Configure & Run mode
-
-Use this mode to:
-
-1. **Edit config options** in the Config Editor tab (all `config.toml` sections exposed as widgets).
-2. **Save config.toml** to a file path of your choice.
-3. **Launch the pipeline** from the Run Pipeline tab — shows a live shell console.
-4. **Stop a running pipeline** with the ⏹ Stop button.
-5. **Browse run history** in the Run History tab (configs, logs, and result links).
-
-Run artefacts are stored under `runs/<timestamp>/`:
-
-| File | Description |
-|------|-------------|
-| `config.toml` | Config used for this run |
-| `phoscrosstalk.log` | Full stdout + stderr |
-| `run_metadata.json` | Status, timing, command |
-
-#### 🔬 Explore Results mode
-
-Use this mode to inspect a completed run directory (existing behaviour):
-
-1. Enter the path to a completed run's output directory in the sidebar.
-2. Browse tabs: Fit Explorer, Internal States, Derived Rates, Forward Simulation, Live Knockout, Sensitivity, Steady-State, Network, Neural Refined.
-
-## Documentation
-
-- [Model overview](docs/model.md)
-- [Configuration reference](docs/configuration.md) — full `config.toml` reference including optimizer backends
-- [Input data format](docs/inputs.md)
-- [Outputs](docs/outputs.md)
-- [Running the pipeline](docs/running.md)
-- [PINN / Universal ODE](docs/pinn.md)
-- [Dashboard](docs/dashboard.md)
-- [Developer guide](docs/developer.md)
-- [Troubleshooting](docs/troubleshooting.md)
+Not validated. The tests check behaviour on small synthetic inputs; no full
+training on real data was run for this version.
 
 ## License
 
-BSD 3-Clause — see [LICENSE](LICENSE).
+BSD 3-Clause, see [LICENSE](LICENSE).

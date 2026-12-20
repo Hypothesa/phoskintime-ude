@@ -4,6 +4,13 @@ This module (`phoscrosstalk.data_curator`) automates the acquisition, cleaning, 
 knowledge required for the PhosCrosstalk modeling pipeline. It consolidates data from **KEA**, **PhosphoSitePlus**, and
 **PTMcode2** into optimized formats (SQLite databases, NetworkX graphs, and lookup tables).
 
+> **Corrections (checked 2026-12-20).** The curator's Harmonizome URLs for the two
+> KEA zips returned HTTP 403, and the evidence points to the KEA2 release rather
+> than KEA3. The local PTMcode2 files are reduced copies of the published ones,
+> filtered by a step that is not recorded. Details:
+> [handover/PTMWEAVE_NOTES.md](../handover/PTMWEAVE_NOTES.md). Provenance:
+> `python -m phoscrosstalk.data_manifest`.
+
 ## 1. Prerequisites
 
 Ensure your Python environment has the necessary dependencies installed:
@@ -120,14 +127,14 @@ python3 -m phoscrosstalk.data_curator --convert-csv path/to/my_input.csv
 
 ## 5. Output Artifacts
 
-After running the script, the `data_curated/processed/` directory will contain the files needed for `main.py`.
+After running the script, the `data_curated/processed/` directory will contain:
 
-| File                               | Format | Description                                              | Used By `main.py` Flag |
-|------------------------------------|--------|----------------------------------------------------------|------------------------|
-| **`ptm_intra.db`**                 | SQLite | Database of co-evolving sites on the *same* protein.     | `--ptm-intra`          |
-| **`ptm_inter.db`**                 | SQLite | Database of co-evolving sites on *interacting* proteins. | `--ptm-inter`          |
-| **`unified_kinase_graph.gpickle`** | Pickle | NetworkX graph of kinase-kinase hierarchy/interactions.  | `--unified-graph-pkl`  |
-| **`ks_psite_table.tsv`**           | TSV    | Flat table of Kinase-Substrate interactions.             | `--kea-ks-table`       |
-| **`ks_psite_index.pkl`**           | Pickle | Fast lookup dictionary for KS interactions.              | *(Internal use)*       |
+| File | Format | Description | Reader (`phoscrosstalk_hybrid.core.data_io`) |
+|---|---|---|---|
+| `ptm_intra.db` | SQLite | Co-evolving sites on the same protein | `build_C_matrices_from_db` |
+| `ptm_inter.db` | SQLite | Co-evolving sites on interacting proteins | `build_C_matrices_from_db` |
+| `unified_kinase_graph.gpickle` | Pickle | Kinase-kinase network | `build_alpha_laplacian_from_unified_graph` |
+| `ks_psite_table.tsv` | TSV | Kinase-substrate interactions | `build_kinase_site_from_kea` |
+| `ks_psite_index.pkl` | Pickle | Lookup dictionary | none |
 
 ---

@@ -155,32 +155,7 @@ logs*/
 # phoscrosstalk_2026-05-05_13-05-30.optimization
 # phoscrosstalk_2026-05-05_13-05-30.multistarts
 # phoscrosstalk_2026-05-05_13-05-30.runtime_env
-/phoscrosstalk_*.analysis
-/phoscrosstalk_*.app
-/phoscrosstalk_*.config
-/phoscrosstalk_*.core_mechanisms
-/phoscrosstalk_*.dashboard_io
-/phoscrosstalk_*.data_curator
-/phoscrosstalk_*.data_loader
-/phoscrosstalk_*.derived_rates
-/phoscrosstalk_*.equations
-/phoscrosstalk_*.fretchet
-/phoscrosstalk_*.hybrid_fit
-/phoscrosstalk_*.hyperparam
-/phoscrosstalk_*.jax_mechanisms
-/phoscrosstalk_*.knockouts
-/phoscrosstalk_*.logger
-/phoscrosstalk_*.logo
-/phoscrosstalk_*.main
-/phoscrosstalk_*.multistarts
-/phoscrosstalk_*.optimization
-/phoscrosstalk_*.post_processing
-/phoscrosstalk_*.runtime_env
-/phoscrosstalk_*.sensitivity
-/phoscrosstalk_*.simulation
-/phoscrosstalk_*.solver_config
-/phoscrosstalk_*.steadystate
-/phoscrosstalk_*.weighting
+/phoscrosstalk_*.*
 
 # -----------------------------------------------------------------------------
 # Data inputs, curated databases, intermediate datasets
@@ -271,9 +246,8 @@ data_curated/*
 # Local run configuration (read by a local pre-commit hook)
 /config.toml
 
-
-
-
+# Golden arrays from synthetic inputs
+!handover/tests/goldens/*.npz
 
 
 # >>> auto-generated from config.toml [paths] >>>

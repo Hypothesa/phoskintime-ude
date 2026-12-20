@@ -50,7 +50,7 @@ class ModelDims:
         return cls._current
 
 # Defaults for the sections the two models read.  Values are unchanged from
-# phoscrosstalk/config.py at commit 5baae9b.
+# the pre-purge package configuration at commit 5baae9b.
 _DEFAULTS = {
     "model": {
         "mechanism": "dist",
@@ -96,7 +96,7 @@ _DEFAULTS = {
     },
     # Dense / continuous output after fitting.
     # Does NOT affect the optimisation loss; purely for post-fit export and
-    # dashboard visualisation.
+    # visualisation.
     "simulation": {
         # Run a dense-grid forward simulation after fitting and save the output.
         "dense_output": True,
@@ -143,7 +143,7 @@ _DEFAULTS = {
         "dt0": 0.01,
         # Maximum Diffrax ODE internal steps during neural training.
         "max_steps": 65536,
-        # Write dense neural-refined timeseries for dashboard visualisation.
+        # Write dense neural-refined timeseries.
         "save_dense": True,
         # Number of time points in the dense neural output grid.
         "dense_n_points": 200,

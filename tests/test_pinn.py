@@ -7,9 +7,9 @@ Uses small synthetic fixtures. Does not run the full mechanistic pipeline.
 
 from __future__ import annotations
 
+import json
 import os
 import types
-import json
 
 import numpy as np
 import pytest
@@ -195,6 +195,7 @@ class TestPINNModel:
         """PINN model forward pass returns shape (state_dim,)."""
         import jax
         import jax.numpy as jnp
+
         from phoscrosstalk.pinn.model import PINNAugmentation
 
         K, M, N = 3, 2, 4
@@ -211,6 +212,7 @@ class TestPINNModel:
         """Same key gives identical model parameters."""
         import jax
         import jax.numpy as jnp
+
         from phoscrosstalk.pinn.model import PINNAugmentation
 
         state_dim = 10
@@ -227,6 +229,7 @@ class TestPINNModel:
         """Model output is finite for finite input."""
         import jax
         import jax.numpy as jnp
+
         from phoscrosstalk.pinn.model import PINNAugmentation
 
         state_dim = 6
@@ -243,7 +246,8 @@ class TestPINNModel:
         """All supported activation functions produce finite outputs."""
         import jax
         import jax.numpy as jnp
-        from phoscrosstalk.pinn.model import PINNAugmentation, _ACTIVATIONS
+
+        from phoscrosstalk.pinn.model import _ACTIVATIONS, PINNAugmentation
 
         state_dim = 5
         x = jnp.ones(state_dim, dtype=jnp.float64)
@@ -266,9 +270,10 @@ class TestPINNRHS:
         """Combined RHS produces output of shape (state_dim,)."""
         import jax
         import jax.numpy as jnp
-        from phoscrosstalk.pinn.rhs import make_combined_rhs
-        from phoscrosstalk.pinn.model import PINNAugmentation
         from phoscrosstalk_hybrid.core.mechanisms import compute_prev_site_idx
+
+        from phoscrosstalk.pinn.model import PINNAugmentation
+        from phoscrosstalk.pinn.rhs import make_combined_rhs
 
         K, M, N = 3, 2, 4
         state_dim = 3 * K + M + N
@@ -306,8 +311,9 @@ class TestPINNRHS:
     def test_disabled_pinn_noop(self):
         """When pinn_model is None, combined RHS equals mechanistic RHS exactly."""
         import jax.numpy as jnp
+        from phoscrosstalk_hybrid.core.mechanisms import compute_prev_site_idx, make_rhs
+
         from phoscrosstalk.pinn.rhs import make_combined_rhs
-        from phoscrosstalk_hybrid.core.mechanisms import make_rhs, compute_prev_site_idx
 
         K, M, N = 2, 2, 3
         state_dim = 3 * K + M + N
@@ -354,6 +360,7 @@ class TestPINNLoss:
         """PINN loss returns finite total and finite components."""
         import jax
         import jax.numpy as jnp
+
         from phoscrosstalk.pinn.loss import make_pinn_loss_fn
         from phoscrosstalk.pinn.model import PINNAugmentation
 
@@ -390,6 +397,7 @@ class TestPINNLoss:
         """f_pinn_reg is non-negative."""
         import jax
         import jax.numpy as jnp
+
         from phoscrosstalk.pinn.loss import make_pinn_loss_fn
         from phoscrosstalk.pinn.model import PINNAugmentation
 
@@ -420,6 +428,7 @@ class TestPINNLoss:
         """param_l2 regularize mode returns finite non-negative f_pinn_reg."""
         import jax
         import jax.numpy as jnp
+
         from phoscrosstalk.pinn.loss import make_pinn_loss_fn
         from phoscrosstalk.pinn.model import PINNAugmentation
 
@@ -457,7 +466,9 @@ class TestPINNRunner:
     def test_runner_saves_required_files(self, tmp_path):
         """PINN runner saves pinn_metadata.json and pareto_front.npz."""
         import types
+
         from phoscrosstalk_hybrid.core.config import load_config
+
         from phoscrosstalk.pinn.runner import run_pinn_pipeline
 
         K, M, N, dims = _make_small_dims()
@@ -553,8 +564,9 @@ class TestPINNUtils:
 
     def test_pinn_param_count_positive(self):
         import jax
-        from phoscrosstalk.pinn.utils import pinn_param_count
+
         from phoscrosstalk.pinn.model import PINNAugmentation
+        from phoscrosstalk.pinn.utils import pinn_param_count
         key = jax.random.PRNGKey(0)
         model = PINNAugmentation(state_dim=6, width_size=8, depth=1, activation="tanh", key=key)
         n = pinn_param_count(model)
@@ -613,6 +625,7 @@ class TestPINNModelBundle:
 
     def _make_tiny_model(self, K=2, M=1, N=3):
         import jax
+
         from phoscrosstalk.pinn.model import PINNAugmentation
 
         state_dim = 3 * K + M + N
@@ -679,8 +692,12 @@ class TestPINNModelBundle:
         """load_pinn_model_bundle must return a working PINNAugmentation and theta_opt."""
         import jax
         import jax.numpy as jnp
-        from phoscrosstalk.pinn.outputs import save_pinn_model_bundle, load_pinn_model_bundle
+
         from phoscrosstalk.pinn.model import PINNAugmentation
+        from phoscrosstalk.pinn.outputs import (
+            load_pinn_model_bundle,
+            save_pinn_model_bundle,
+        )
 
         K, M, N = 2, 1, 3
         state_dim = 3 * K + M + N
@@ -724,8 +741,12 @@ class TestPINNModelBundle:
 
     def test_save_bundle_with_dims_object(self, tmp_path):
         """save_pinn_model_bundle accepts a ModelDims object instead of K/M/N."""
-        from phoscrosstalk.pinn.outputs import save_pinn_model_bundle, load_pinn_model_bundle
         from phoscrosstalk_hybrid.core.config import ModelDims
+
+        from phoscrosstalk.pinn.outputs import (
+            load_pinn_model_bundle,
+            save_pinn_model_bundle,
+        )
 
         K, M, N = 3, 2, 5
         dims = ModelDims(K=K, M=M, N=N)

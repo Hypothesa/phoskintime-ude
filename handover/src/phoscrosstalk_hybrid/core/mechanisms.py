@@ -19,7 +19,7 @@ with blocks:
 Model design
 ------------
 k_act(t) and s_prod(t) are no longer fitted parameters. They are derived
-external rate functions, usually built in derived_rates.py and passed into
+external rate functions, usually built in core/derived_rates.py and passed into
 make_rhs().
 
 This RHS assumes k_act(t) and s_prod(t) are already biologically bounded /
@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import os
 
-# Must be set before JAX array creation. In main.py this is already handled
+# Must be set before JAX array creation. A caller may already handle this
 # earlier, but keeping it here makes this module safer when imported directly.
 os.environ["JAX_ENABLE_X64"] = "true"
 
@@ -199,7 +199,7 @@ def _smooth_pos0(x, eps=jnp.float64(1e-6)):
 
     This is used as a numerical safety guard. It should not be used as the main
     biological bounding transform for k_act/s_prod; that belongs in
-    derived_rates.py.
+    core/derived_rates.py.
     """
     return jnp.float64(0.5) * (x + jnp.sqrt(x * x + eps * eps)) - jnp.float64(0.5) * eps
 
@@ -561,7 +561,7 @@ def make_rhs(
         # ------------------------------------------------------------------
         # External derived rates
         # ------------------------------------------------------------------
-        # k_act_fn/s_prod_fn should already be bounded in derived_rates.py.
+        # k_act_fn/s_prod_fn should already be bounded in core/derived_rates.py.
         # This smooth positive guard is only a final numerical safety layer.
         k_act = _smooth_pos0(_k_act_fn(t))
         s_prod = _smooth_pos0(_s_prod_fn(t))

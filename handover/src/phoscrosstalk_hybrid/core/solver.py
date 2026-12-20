@@ -4,8 +4,8 @@ Centralised Diffrax / Optimistix solver factories.
 
 Purpose
 -------
-Keep solver, adjoint, and autodiff choices configurable from config.toml instead
-of hard-coding them inside optimization.py and simulation.py.
+Keep solver, adjoint, and autodiff choices configurable from the config instead
+of hard-coding them inside the model code.
 """
 
 

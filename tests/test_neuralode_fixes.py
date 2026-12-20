@@ -1,19 +1,20 @@
 """
 test_neuralode_fixes.py
 ========================
-Tests for the neuralODE.py bug fixes and new analysis.py functions:
+Tests for the neural-ODE bug fixes and report functions:
 
 1. `_neural_simulate_dense` returns `R_sim` in its output dict.
 2. `k_act` rows in `neural_latent_rates.tsv` use t_rna time scale when available.
 3. `value_observed` for `abundance` entity_type is populated from `A_scaled`.
 4. `entity_type == 'mrna'` rows are saved in `neural_fit_timeseries.tsv`.
 5. `save_neural_ode_plots` accepts optional per-protein plot parameters.
-6. `plot_neural_ode_overlay` in analysis.py works without raising.
+6. `plot_neural_ode_overlay` works without raising.
 7. `save_neural_ode_residuals` writes `neural_residuals.tsv` correctly.
 8. `plot_neural_residuals` generates PNG files from the residuals TSV.
 """
 
 import matplotlib
+
 matplotlib.use("Agg")
 
 import os
@@ -22,7 +23,6 @@ import types
 import numpy as np
 import pandas as pd
 import pytest
-
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -501,7 +501,10 @@ class TestPlotNeuralResiduals:
         pytest.importorskip("diffrax", reason="diffrax required for analysis")
 
     def test_creates_heatmap_png(self, tmp_path):
-        from phoscrosstalk.neural_reports import save_neural_ode_residuals, plot_neural_residuals
+        from phoscrosstalk.neural_reports import (
+            plot_neural_residuals,
+            save_neural_ode_residuals,
+        )
 
         K, N, T = 2, 4, 5
         ts = np.linspace(0, 60, T)
@@ -527,7 +530,10 @@ class TestPlotNeuralResiduals:
         assert (tmp_path / "neural_residuals_heatmap_phospho.png").exists()
 
     def test_creates_scatter_png_when_mech_residuals_present(self, tmp_path):
-        from phoscrosstalk.neural_reports import save_neural_ode_residuals, plot_neural_residuals
+        from phoscrosstalk.neural_reports import (
+            plot_neural_residuals,
+            save_neural_ode_residuals,
+        )
 
         K, N, T = 2, 3, 4
         ts = np.linspace(0, 60, T)

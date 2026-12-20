@@ -194,7 +194,7 @@ def configure_logger(log_file="logs/pipeline.log", timestamp=True, level=logging
     """
     Explicitly configure the process-wide logger.
 
-    Call this once from main.py before running the pipeline.
+    Call this once before running a model.
     This is the only function that should create or replace a FileHandler.
     """
     if log_file is None:
@@ -228,7 +228,7 @@ def get_logger(log_file=None, timestamp=False):
     Return the process-wide logger without creating new timestamped files.
 
     Module-level calls should use get_logger() only.
-    File logging should be configured explicitly from main.py using configure_logger().
+    File logging should be configured explicitly using configure_logger().
     """
     if RichLogger._instance is None:
         # Console-only default logger.

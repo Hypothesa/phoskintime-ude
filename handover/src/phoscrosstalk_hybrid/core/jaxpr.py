@@ -18,7 +18,7 @@ Usage::
         fn=residuals_fn,
         example_args=(theta_example, None),
         step_label="multistart_residuals_fn",
-        module_label="phoscrosstalk.optimization",
+        module_label="phoscrosstalk_hybrid.node",
         out_dir=Path(output_dir) / "jaxpr_reports",
     )
 
@@ -38,7 +38,7 @@ from pathlib import Path
 
 import jax
 
-logger = logging.getLogger("phoscrosstalk.jaxpr_reporter")
+logger = logging.getLogger("phoscrosstalk_hybrid.core.jaxpr")
 
 
 def parse_jaxpr(closed_jaxpr, fn_name: str) -> dict:
@@ -152,7 +152,7 @@ def render_html_report(parsed: dict, step_label: str, module_label: str) -> str:
     step_label : str
         Human-readable step name, e.g. ``"multistart_residuals_fn"``.
     module_label : str
-        Module name, e.g. ``"phoscrosstalk.optimization"``.
+        Module name, e.g. ``"phoscrosstalk_hybrid.node"``.
 
     Returns
     -------

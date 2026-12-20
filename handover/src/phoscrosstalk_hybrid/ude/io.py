@@ -252,7 +252,7 @@ def save_ude_outputs(
       * pinn_fit_timeseries.tsv  (phosphosite, abundance, RNA outputs)
       * pinn_residuals.tsv
       * pinn_residual_summary.tsv (optional)
-      * pareto_front.npz (stub for dashboard compatibility)
+      * pareto_front.npz (stub kept for output compatibility)
     """
     os.makedirs(outdir, exist_ok=True)
 
