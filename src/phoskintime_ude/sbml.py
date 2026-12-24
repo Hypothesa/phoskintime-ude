@@ -113,9 +113,15 @@ def _bind_parameters(
             raise UnsupportedModel(
                 f"{where}: {name!r} is neither a symbol of the SBML model nor a PEtab parameter"
             )
-        value = float(parameters.loc[name, "nominalValue"])
+        text = parameters.loc[name, "nominalValue"]
+        try:
+            value = float(text)
+        except (TypeError, ValueError):
+            value = float("nan")
         if not np.isfinite(value):
-            raise UnsupportedModel(f"{where}: PEtab parameter {name!r} has no fitted nominalValue")
+            raise UnsupportedModel(
+                f"{where}: PEtab parameter {name!r} has no finite nominalValue ({text!r})"
+            )
         parameter = model.createParameter()
         parameter.setId(name)
         parameter.setValue(value)

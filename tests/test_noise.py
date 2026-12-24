@@ -93,20 +93,32 @@ def test_missing_nominal_value_is_refused_by_name(petab_copy):
 
 def test_a_local_parameter_under_its_sbmlode_name_is_not_rebound(ude, petab_copy):
     """A formula may name a reaction's local parameter as sbmlode names it,
-    ``<reaction>_<id>``; that compiles as before and is not shadowed by a new constant."""
+    ``<reaction>_<id>``; that compiles as before and is not shadowed by a new constant,
+    even when the PEtab parameters table has the name: the table's value is the one used,
+    as for every model parameter."""
     document = libsbml.readSBMLFromFile(str(petab_copy / "model.xml"))
     reaction = document.getModel().getReaction(0)
     local = reaction.getKineticLaw().createLocalParameter()
-    local.setId("ude_test_one")
-    local.setValue(1.0)
+    local.setId("ude_test_k")
+    local.setValue(5.0)  # unused by the rate law; the parameters table overrides it
     libsbml.writeSBMLToFile(document, str(petab_copy / "model.xml"))
-    name = f"{reaction.getId()}_ude_test_one"
+    name = f"{reaction.getId()}_ude_test_k"
     observables = pd.read_csv(petab_copy / "observables.tsv", sep="\t", dtype=str)
     formula = observables.loc[0, "observableFormula"]
     observables.loc[0, "observableFormula"] = f"({formula}) * {name}"
     observables.to_csv(petab_copy / "observables.tsv", sep="\t", index=False)
+    parameters = pd.read_csv(petab_copy / "parameters.tsv", sep="\t")
+    row = pd.DataFrame({"parameterId": [name], "estimate": [0], "nominalValue": [2.0]})
+    pd.concat([parameters, row], ignore_index=True).to_csv(
+        petab_copy / "parameters.tsv", sep="\t", index=False
+    )
 
     text, *_ = prepare(PEtabProblem.from_yaml(petab_copy))
     assert libsbml.readSBMLFromString(text).getModel().getParameter(name) is None
     shifted = UDE.from_petab(petab_copy)
-    np.testing.assert_array_equal(_sigma(shifted)[0], _sigma(ude)[0])
+    assert name in shifted._pid  # sbmlode's own symbol for the local parameter
+    rows = shifted.problem.measurements["observableId"] == observables.loc[0, "observableId"]
+    rows = rows.to_numpy()
+    prediction, expected = _sigma(shifted)[0], _sigma(ude)[0]
+    np.testing.assert_allclose(prediction[rows], 2.0 * expected[rows], rtol=1e-12)
+    np.testing.assert_array_equal(prediction[~rows], expected[~rows])
