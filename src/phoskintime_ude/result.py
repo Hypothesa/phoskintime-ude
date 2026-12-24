@@ -46,19 +46,26 @@ class Result:
         (out / "summary.json").write_text(json.dumps(self.summary, indent=2))
         return out
 
+    def figure(self, top: int = 10):
+        """The bar chart :meth:`plot` writes, as a matplotlib ``Figure`` (needs the ``plot`` extra).
+
+        Made without pyplot, so the matplotlib backend is left as it is.
+        """
+        from matplotlib.figure import Figure
+
+        rows = self.reactions.head(top).iloc[::-1]
+        figure = Figure(figsize=(8, 0.4 * len(rows) + 1.5))
+        axis = figure.subplots()
+        axis.barh(rows["name"], rows["rms_g"], color="#2ec4b6")
+        axis.set_xlabel("RMS log-multiplier over time")
+        axis.set_title("Reactions the mechanism gets wrong")
+        figure.tight_layout()
+        return figure
+
     def plot(self, path: str | Path, top: int = 10) -> Path:
         """Bar chart of the most corrected reactions (needs the ``plot`` extra)."""
         import matplotlib
 
         matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-
-        rows = self.reactions.head(top).iloc[::-1]
-        figure, axis = plt.subplots(figsize=(8, 0.4 * len(rows) + 1.5))
-        axis.barh(rows["name"], rows["rms_g"], color="#2ec4b6")
-        axis.set_xlabel("RMS log-multiplier over time")
-        axis.set_title("Reactions the mechanism gets wrong")
-        figure.tight_layout()
-        figure.savefig(path, dpi=150)
-        plt.close(figure)
+        self.figure(top).savefig(path, dpi=150)
         return Path(path)

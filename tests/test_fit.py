@@ -57,3 +57,21 @@ def test_training_is_refused_without_parity(petab_copy):
     (petab_copy / "phoskintime_reference.tsv").unlink()
     with pytest.raises(ParityError):
         UDE.from_petab(petab_copy).fit(steps=1)
+
+
+def test_figure_is_what_plot_writes(fitted, tmp_path):
+    matplotlib = pytest.importorskip("matplotlib")
+    from matplotlib.figure import Figure
+    from matplotlib.image import imread
+
+    _, _, result = fitted
+    backend = matplotlib.get_backend()
+    figure = result.figure(top=3)
+    assert matplotlib.get_backend() == backend
+    assert isinstance(figure, Figure)
+    bars = figure.axes[0].patches
+    assert [b.get_width() for b in bars][::-1] == list(result.reactions["rms_g"].head(3))
+
+    written = result.plot(tmp_path / "plot.png", top=3)
+    figure.savefig(tmp_path / "figure.png", dpi=150)
+    np.testing.assert_array_equal(imread(written), imread(tmp_path / "figure.png"))
