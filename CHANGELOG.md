@@ -2,6 +2,8 @@
 All notable changes are listed here, newest first.
 
 ## [0.2.0] - 2026-12-24
+[doi:10.5281/zenodo.25601154](https://doi.org/10.5281/zenodo.25601154)
+
 Runs fitted with an estimated-noise likelihood can be loaded.
 
 ### Fixed
