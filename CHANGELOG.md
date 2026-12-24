@@ -2,6 +2,8 @@
 All notable changes are listed here, newest first.
 
 ## [0.1.1] - 2026-12-24
+[doi:10.5281/zenodo.25586457](https://doi.org/10.5281/zenodo.25586457)
+
 The Python facade: every part of a result as a DataFrame or a Figure. No change to the method, the defaults
 or the outputs.
 

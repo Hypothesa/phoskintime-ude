@@ -68,5 +68,6 @@ Earlier hybrid models that lived in this repository are kept under the git tag
 
 ## Citation and licence
 
-Mishra, A. *phoskintime-ude*. Zenodo. [doi:10.5281/zenodo.25448816](https://doi.org/10.5281/zenodo.25448816) (all versions; 0.1.0 is
+Mishra, A. *phoskintime-ude*. Zenodo. [doi:10.5281/zenodo.25448816](https://doi.org/10.5281/zenodo.25448816) (all versions; 0.1.1 is
+[doi:10.5281/zenodo.25586457](https://doi.org/10.5281/zenodo.25586457), 0.1.0 is
 [doi:10.5281/zenodo.25448817](https://doi.org/10.5281/zenodo.25448817)). See [CITATION.cff](CITATION.cff). BSD 3-Clause, [LICENSE](LICENSE).
