@@ -2,7 +2,7 @@
   "title": "phoskintime-ude: neural corrections to the reaction rates of a fitted PhosKinTime model",
   "description": "phoskintime-ude is research software that trains a neural correction on the reaction rates of a model already fitted by PhosKinTime, with all fitted parameters frozen (a universal differential equation), from the PEtab problem written by `phoskintime export petab`, and reports which reactions the mechanism gets wrong. It has not been validated on real data.",
   "upload_type": "software",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "access_right": "open",
   "license": "BSD-3-Clause",
   "language": "eng",

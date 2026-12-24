@@ -54,3 +54,6 @@ lowest loss are kept.
 To translate, three things are added to the SBML model in memory: a multiplier on each
 rate law, the PEtab observables and noise formulas as assigned values, and, for the
 mRNA reference event PhosKinTime writes, a replay of the stored value after the solve.
+A PEtab parameter that a formula names but the SBML does not define, such as the
+estimated noise `sigma_<modality>` of a `log_fc_gaussian` run, is added as a constant
+with its fitted `nominalValue`: like every other fitted parameter, it does not move.
