@@ -300,6 +300,21 @@ class UDE:
         )
         return Parity(float(difference.max()), len(merged), tolerance)
 
+    def parity(self, tolerance: float = 1e-4, reference: str | Path | None = None) -> pd.DataFrame:
+        """:meth:`check` as a one-row table: ``max_relative_difference``, ``n_compared``,
+        ``tolerance``, ``ok``."""
+        parity = self.check(tolerance, reference)
+        return pd.DataFrame(
+            [
+                {
+                    "max_relative_difference": parity.max_relative_difference,
+                    "n_compared": parity.n_compared,
+                    "tolerance": parity.tolerance,
+                    "ok": parity.ok,
+                }
+            ]
+        )
+
     # ------------------------------------------------------------------ training
 
     def select(self, patterns: str | Sequence[str]) -> np.ndarray:
@@ -317,14 +332,8 @@ class UDE:
         return np.array(chosen)
 
     def _network(self, settings: dict, x_scale) -> Correction:
-        return Correction(
-            x_scale,
-            self.t_end,
-            len(self.select(settings["reactions"])),
-            width=settings["width"],
-            depth=settings["depth"],
-            bound=settings["bound"],
-            key=jax.random.PRNGKey(settings["seed"]),
+        return Correction.from_settings(
+            settings, x_scale, self.t_end, len(self.select(settings["reactions"]))
         )
 
     def fit(

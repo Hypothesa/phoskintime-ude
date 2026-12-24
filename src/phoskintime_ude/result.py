@@ -46,19 +46,77 @@ class Result:
         (out / "summary.json").write_text(json.dumps(self.summary, indent=2))
         return out
 
+    @classmethod
+    def open(cls, directory: str | Path) -> Result:
+        """Read a result :meth:`save` wrote, without training anything.
+
+        The network is rebuilt from ``settings.json`` and its weights read from
+        ``correction.eqx``, as :meth:`UDE.load` does; the fit's last time, which scales
+        the network's time input, is the latest measurement time in ``predictions.tsv``.
+        """
+        folder = Path(directory)
+        settings = json.loads((folder / "settings.json").read_text())
+        history = pd.read_csv(folder / "history.tsv", sep="\t")
+        predictions = pd.read_csv(folder / "predictions.tsv", sep="\t")
+        reactions = pd.read_csv(folder / "reactions.tsv", sep="\t")
+        summary = json.loads((folder / "summary.json").read_text())
+        skeleton = Correction.from_settings(
+            settings,
+            settings["x_scale"],
+            float(predictions["time"].max()),
+            len(reactions),
+        )
+        correction = eqx.tree_deserialise_leaves(folder / "correction.eqx", skeleton)
+        return cls(correction, history, predictions, reactions, summary, settings)
+
+    def gaps(self) -> pd.DataFrame:
+        """The corrected reactions, largest correction first (:attr:`reactions`)."""
+        return self.reactions
+
+    def corrected(self) -> pd.DataFrame:
+        """Each measurement with its ``mechanistic`` and ``corrected`` prediction and
+        ``held_out`` flag (:attr:`predictions`)."""
+        return self.predictions
+
+    def improvement(self) -> pd.DataFrame:
+        """:attr:`summary` as a one-row table."""
+        return pd.DataFrame([self.summary])
+
+    def heldout(self) -> pd.DataFrame:
+        """The held-out rows of :attr:`predictions`; the ``held_out_*`` values of
+        :attr:`summary` are in the table's ``attrs["summary"]``.
+
+        Raises:
+            ValueError: the fit held nothing out (``fit(holdout_times=...)`` not given).
+        """
+        if not self.summary.get("n_held_out"):
+            raise ValueError("nothing was held out: fit with holdout_times=[...] to get this table")
+        table = self.predictions[self.predictions["held_out"]]
+        table.attrs["summary"] = {
+            k: v for k, v in self.summary.items() if k.startswith("held_out_")
+        }
+        return table
+
+    def figure(self, top: int = 10):
+        """The bar chart :meth:`plot` writes, as a matplotlib ``Figure`` (needs the ``plot`` extra).
+
+        Made without pyplot, so the matplotlib backend is left as it is.
+        """
+        from matplotlib.figure import Figure
+
+        rows = self.reactions.head(top).iloc[::-1]
+        figure = Figure(figsize=(8, 0.4 * len(rows) + 1.5))
+        axis = figure.subplots()
+        axis.barh(rows["name"], rows["rms_g"], color="#2ec4b6")
+        axis.set_xlabel("RMS log-multiplier over time")
+        axis.set_title("Reactions the mechanism gets wrong")
+        figure.tight_layout()
+        return figure
+
     def plot(self, path: str | Path, top: int = 10) -> Path:
         """Bar chart of the most corrected reactions (needs the ``plot`` extra)."""
         import matplotlib
 
         matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-
-        rows = self.reactions.head(top).iloc[::-1]
-        figure, axis = plt.subplots(figsize=(8, 0.4 * len(rows) + 1.5))
-        axis.barh(rows["name"], rows["rms_g"], color="#2ec4b6")
-        axis.set_xlabel("RMS log-multiplier over time")
-        axis.set_title("Reactions the mechanism gets wrong")
-        figure.tight_layout()
-        figure.savefig(path, dpi=150)
-        plt.close(figure)
+        self.figure(top).savefig(path, dpi=150)
         return Path(path)
