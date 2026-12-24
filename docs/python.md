@@ -16,6 +16,19 @@ figure = result.figure(top=10)         # their bar chart, a matplotlib Figure
 result.save("correction")              # weights, tables and summary, as Paths on disk
 ```
 
+## Every part of a result
+
+| Call | Returns |
+|---|---|
+| `result.gaps()` | the corrected reactions, largest correction first (`result.reactions`) |
+| `result.corrected()` | each measurement with its mechanistic and corrected prediction (`result.predictions`) |
+| `result.improvement()` | the summary as one row: negative log-likelihood before and after |
+| `result.history` | the training loss per logged step (an attribute, a DataFrame) |
+| `result.heldout()` | the held-out rows; needs `fit(holdout_times=[...])` |
+| `result.figure(top=10)` | the bar chart of the most corrected reactions |
+| `ude.parity()` | the parity check as one row: `max_relative_difference`, `n_compared`, `tolerance`, `ok` |
+| `Result.open("correction")` | a saved result read back from disk, without training |
+
 `result.figure()` draws the chart that `result.plot(path)` writes, without pyplot, so
 your matplotlib backend is left as it is. It needs the `plot` extra.
 

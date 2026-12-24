@@ -6,6 +6,11 @@ All notable changes are listed here, newest first.
 ### Added
 - `Result.figure(top=10)`: the bar chart `Result.plot` writes, as a matplotlib `Figure`, made without pyplot
   and without changing the backend. `Result.plot` draws through it and writes the same image.
+- `Result.gaps()`, `.corrected()`, `.improvement()` and `.heldout()`: the reactions, the predictions, the summary
+  as one row and the held-out rows, as DataFrames.
+- `Result.open(folder)`: read back what `Result.save` wrote, without training.
+- `UDE.parity(tolerance=1e-4)`: `UDE.check` as a one-row DataFrame.
+- `Correction.from_settings`: the untrained network of a fit's settings, used by `UDE.load` and `Result.open`.
 - The docs page "Use it from Python"; a test runs its example.
 
 ## [0.1.0] - 2026-12-20

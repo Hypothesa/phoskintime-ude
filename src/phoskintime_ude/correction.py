@@ -42,6 +42,21 @@ class Correction(eqx.Module):
         self.t_scale = float(t_scale)
         self.bound = float(bound)
 
+    @classmethod
+    def from_settings(
+        cls, settings: dict, x_scale: tuple[float, ...], t_scale: float, n_reactions: int
+    ) -> Correction:
+        """The untrained network a fit with these settings starts from."""
+        return cls(
+            x_scale,
+            t_scale,
+            n_reactions,
+            width=settings["width"],
+            depth=settings["depth"],
+            bound=settings["bound"],
+            key=jax.random.PRNGKey(settings["seed"]),
+        )
+
     def __call__(self, t: jax.Array, x: jax.Array) -> jax.Array:
         features = jnp.concatenate(
             [x / jnp.asarray(self.x_scale), jnp.atleast_1d(t / self.t_scale)]
