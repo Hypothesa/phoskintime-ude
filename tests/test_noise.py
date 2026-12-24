@@ -1,10 +1,12 @@
 """Noise formulas that name a PEtab parameter, as an estimated-noise run writes them (issue #72)."""
 
+import libsbml
 import numpy as np
 import pandas as pd
 import pytest
 
-from phoskintime_ude import UDE, UnsupportedModel
+from phoskintime_ude import UDE, PEtabProblem, UnsupportedModel
+from phoskintime_ude.sbml import prepare
 
 
 def _estimated(folder, values=None):
@@ -78,3 +80,33 @@ def test_estimated_noise_run_fits(ude, petab_copy):
     assert result.summary["train_nllh_fitted_model"] == pytest.approx(
         numeric.summary["train_nllh_fitted_model"], rel=1e-12
     )
+
+
+def test_missing_nominal_value_is_refused_by_name(petab_copy):
+    _estimated(petab_copy)
+    parameters = pd.read_csv(petab_copy / "parameters.tsv", sep="\t")
+    parameters.loc[parameters["parameterId"] == "sigma_mrna", "nominalValue"] = np.nan
+    parameters.to_csv(petab_copy / "parameters.tsv", sep="\t", index=False)
+    with pytest.raises(UnsupportedModel, match="sigma_mrna.*nominalValue"):
+        UDE.from_petab(petab_copy)
+
+
+def test_a_local_parameter_under_its_sbmlode_name_is_not_rebound(ude, petab_copy):
+    """A formula may name a reaction's local parameter as sbmlode names it,
+    ``<reaction>_<id>``; that compiles as before and is not shadowed by a new constant."""
+    document = libsbml.readSBMLFromFile(str(petab_copy / "model.xml"))
+    reaction = document.getModel().getReaction(0)
+    local = reaction.getKineticLaw().createLocalParameter()
+    local.setId("ude_test_one")
+    local.setValue(1.0)
+    libsbml.writeSBMLToFile(document, str(petab_copy / "model.xml"))
+    name = f"{reaction.getId()}_ude_test_one"
+    observables = pd.read_csv(petab_copy / "observables.tsv", sep="\t", dtype=str)
+    formula = observables.loc[0, "observableFormula"]
+    observables.loc[0, "observableFormula"] = f"({formula}) * {name}"
+    observables.to_csv(petab_copy / "observables.tsv", sep="\t", index=False)
+
+    text, *_ = prepare(PEtabProblem.from_yaml(petab_copy))
+    assert libsbml.readSBMLFromString(text).getModel().getParameter(name) is None
+    shifted = UDE.from_petab(petab_copy)
+    np.testing.assert_array_equal(_sigma(shifted)[0], _sigma(ude)[0])

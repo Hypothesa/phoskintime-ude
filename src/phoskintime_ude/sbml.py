@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import libsbml
+import numpy as np
 import pandas as pd
 import sbmlode
 
@@ -76,28 +77,48 @@ def _assign(model: libsbml.Model, symbol: str, node: libsbml.ASTNode) -> None:
     rule.setMath(node)
 
 
-def _defined(model: libsbml.Model, name: str) -> bool:
-    """``name`` is a symbol of the model: not a reaction's local parameter, which a
-    formula outside that reaction cannot see."""
+def _local_names(model: libsbml.Model) -> set[str]:
+    """The names ``sbmlode`` gives the reactions' local parameters: ``<reaction>_<id>``."""
+    return {
+        f"{reaction.getId()}_{parameter.getId()}"
+        for reaction in model.getListOfReactions()
+        if reaction.getKineticLaw() is not None
+        for parameter in reaction.getKineticLaw().getListOfLocalParameters()
+    }
+
+
+def _defined(model: libsbml.Model, name: str, local: set[str]) -> bool:
+    """``name`` is a symbol of the generated model: a global SBML symbol, or a local
+    parameter under the name ``sbmlode`` gives it (a local parameter's own id is not
+    visible outside its reaction)."""
     element = model.getElementBySId(name)
-    return element is not None and element.getTypeCode() != libsbml.SBML_LOCAL_PARAMETER
+    if element is not None and element.getTypeCode() != libsbml.SBML_LOCAL_PARAMETER:
+        return True
+    return name in local
 
 
 def _bind_parameters(
-    model: libsbml.Model, parameters: pd.DataFrame, node: libsbml.ASTNode, where: str
+    model: libsbml.Model,
+    parameters: pd.DataFrame,
+    node: libsbml.ASTNode,
+    where: str,
+    local: set[str],
 ) -> None:
-    """Add the PEtab parameters ``node`` names that the SBML does not define, as constant
+    """Add the PEtab parameters ``node`` names that the model does not define, as constant
     parameters with their fitted ``nominalValue``; refuse any other unknown name."""
     for name in sorted(_names(node)):
-        if _defined(model, name):
+        if _defined(model, name, local):
             continue
         if name not in parameters.index:
             raise UnsupportedModel(
                 f"{where}: {name!r} is neither a symbol of the SBML model nor a PEtab parameter"
             )
+        value = float(parameters.loc[name, "nominalValue"])
+        if not np.isfinite(value):
+            raise UnsupportedModel(f"{where}: PEtab parameter {name!r} has no fitted nominalValue")
         parameter = model.createParameter()
         parameter.setId(name)
-        parameter.setValue(float(parameters.loc[name, "nominalValue"]))
+        parameter.setValue(value)
         parameter.setConstant(True)
 
 
@@ -164,10 +185,11 @@ def prepare(problem: PEtabProblem) -> tuple[str, list[str], list[str], list[Reco
         reactions.append(reaction.getId())
         names.append(reaction.getName() or reaction.getId())
 
+    local = _local_names(model)
     for observable, row in problem.observables.iterrows():
         for prefix, column in ((OBSERVABLE, "observableFormula"), (NOISE, "noiseFormula")):
             node = _formula(row[column], observable)
-            _bind_parameters(model, problem.parameters, node, f"{observable} {column}")
+            _bind_parameters(model, problem.parameters, node, f"{observable} {column}", local)
             _assign(model, prefix + observable, node)
     return libsbml.writeSBMLToString(doc), reactions, names, recordings
 
