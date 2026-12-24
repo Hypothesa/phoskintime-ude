@@ -18,7 +18,7 @@ from phoskintime_ude.petab import PEtabProblem, UnsupportedModel  # noqa: E402
 from phoskintime_ude.result import Result  # noqa: E402
 from phoskintime_ude.ude import UDE, Parity, ParityError, export_run  # noqa: E402
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 __all__ = [
     "UDE",

@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/bibymaths/phoskintime-ude"
 url: "https://bibymaths.github.io/phoskintime-ude/"
 license: BSD-3-Clause
-version: 0.1.1
+version: 0.2.0
 date-released: '2026-12-24'
 doi: 10.5281/zenodo.25448816
 identifiers:

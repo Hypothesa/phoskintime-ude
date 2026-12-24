@@ -1,6 +1,16 @@
 # Changelog
 All notable changes are listed here, newest first.
 
+## [0.2.0] - 2026-12-24
+Runs fitted with an estimated-noise likelihood can be loaded.
+
+### Fixed
+- A run fitted with an estimated-noise likelihood (`log_fc_gaussian`) could not be compiled: its PEtab
+  `noiseFormula` names the parameter `sigma_<modality>`, which the SBML model does not define (#72). A PEtab parameter
+  that an observable or noise formula names but the SBML does not define is now added to the model as a constant with
+  its fitted `nominalValue`, like the model's other fitted parameters. A name that is in neither is refused with an
+  `UnsupportedModel` error that names it.
+
 ## [0.1.1] - 2026-12-24
 [doi:10.5281/zenodo.25586457](https://doi.org/10.5281/zenodo.25586457)
 

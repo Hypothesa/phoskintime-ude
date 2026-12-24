@@ -5,7 +5,9 @@ Three things are added to the model before the code is generated:
 * every reaction's rate law is multiplied by a new constant ``ude_mult_<id>`` (value 1),
   which is where the correction enters;
 * each PEtab observable and noise formula becomes an assigned value, so that the
-  same generated code evaluates it;
+  same generated code evaluates it; a PEtab parameter such a formula names that the
+  SBML does not define (an estimated noise ``sigma_<modality>``) becomes a constant
+  SBML parameter with its fitted ``nominalValue``;
 * "recording" events (they store a value at a fixed time, used only by observables)
   are taken out and replayed after the solve.
 """
@@ -17,6 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import libsbml
+import pandas as pd
 import sbmlode
 
 from phoskintime_ude.petab import PEtabProblem, UnsupportedModel
@@ -71,6 +74,31 @@ def _assign(model: libsbml.Model, symbol: str, node: libsbml.ASTNode) -> None:
     rule = model.createAssignmentRule()
     rule.setVariable(symbol)
     rule.setMath(node)
+
+
+def _defined(model: libsbml.Model, name: str) -> bool:
+    """``name`` is a symbol of the model: not a reaction's local parameter, which a
+    formula outside that reaction cannot see."""
+    element = model.getElementBySId(name)
+    return element is not None and element.getTypeCode() != libsbml.SBML_LOCAL_PARAMETER
+
+
+def _bind_parameters(
+    model: libsbml.Model, parameters: pd.DataFrame, node: libsbml.ASTNode, where: str
+) -> None:
+    """Add the PEtab parameters ``node`` names that the SBML does not define, as constant
+    parameters with their fitted ``nominalValue``; refuse any other unknown name."""
+    for name in sorted(_names(node)):
+        if _defined(model, name):
+            continue
+        if name not in parameters.index:
+            raise UnsupportedModel(
+                f"{where}: {name!r} is neither a symbol of the SBML model nor a PEtab parameter"
+            )
+        parameter = model.createParameter()
+        parameter.setId(name)
+        parameter.setValue(float(parameters.loc[name, "nominalValue"]))
+        parameter.setConstant(True)
 
 
 def _take_recording_events(model: libsbml.Model) -> list[Recording]:
@@ -137,8 +165,10 @@ def prepare(problem: PEtabProblem) -> tuple[str, list[str], list[str], list[Reco
         names.append(reaction.getName() or reaction.getId())
 
     for observable, row in problem.observables.iterrows():
-        _assign(model, OBSERVABLE + observable, _formula(row["observableFormula"], observable))
-        _assign(model, NOISE + observable, _formula(row["noiseFormula"], observable))
+        for prefix, column in ((OBSERVABLE, "observableFormula"), (NOISE, "noiseFormula")):
+            node = _formula(row[column], observable)
+            _bind_parameters(model, problem.parameters, node, f"{observable} {column}")
+            _assign(model, prefix + observable, node)
     return libsbml.writeSBMLToString(doc), reactions, names, recordings
 
 
