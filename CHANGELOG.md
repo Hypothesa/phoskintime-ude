@@ -1,7 +1,9 @@
 # Changelog
 All notable changes are listed here, newest first.
 
-## [Unreleased]
+## [0.1.1] - 2026-12-24
+The Python facade: every part of a result as a DataFrame or a Figure. No change to the method, the defaults
+or the outputs.
 
 ### Added
 - `Result.figure(top=10)`: the bar chart `Result.plot` writes, as a matplotlib `Figure`, made without pyplot

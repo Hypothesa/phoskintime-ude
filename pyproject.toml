@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "phoskintime-ude"
-version = "0.1.0"
+version = "0.1.1"
 description = "Find what a fitted PhosKinTime model misses: a neural correction on its reaction rates, with every fitted parameter frozen."
 readme = "README.md"
 license = "BSD-3-Clause"
