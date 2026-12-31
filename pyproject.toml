@@ -40,7 +40,7 @@ dependencies = [
 plot = ["matplotlib>=3.9"]
 phoskintime = ["phoskintime>=0.7.1; python_version >= '3.14'"]
 dev = ["pytest>=8", "ruff>=0.8", "build", "twine", "matplotlib>=3.9"]
-docs = ["zensical==0.1.7", "mkdocstrings-python>=2.0.11"]
+docs = ["zensical==0.1.8", "mkdocstrings-python>=2.0.11"]
 
 [project.scripts]
 phoskintime-ude = "phoskintime_ude.cli:main"
